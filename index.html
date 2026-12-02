@@ -1,782 +1,1272 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Shahzaib Ahmad — Mechatronics Engineer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shahzaib Ahmad – EV Kart Portfolio</title>
+<meta name="description" content="Shahzaib Ahmad – Mechatronics Engineering student at Queen's University and Electrical Team Lead at Queen's Relectric. Drive an electric go-kart through my portfolio.">
+<meta name="author" content="Shahzaib Ahmad">
+<meta name="theme-color" content="#070b1f">
+
+<!-- Open Graph / Twitter card (replace og-image.png and the URL with your own) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shahzaib Ahmad – EV Kart Portfolio">
+<meta property="og:description" content="Mechatronics Engineering @ Queen's · EV high-voltage design · Robotics & computer vision. Drive the kart to explore.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:url" content="https://YOUR-GITHUB-USERNAME.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shahzaib Ahmad – EV Kart Portfolio">
+<meta name="twitter:description" content="Mechatronics Engineering @ Queen's · EV high-voltage design · Robotics & computer vision.">
+<meta name="twitter:image" content="og-image.png">
+
+<!-- Pixel lightning-bolt favicon, drawn inline -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23070b1f'/%3E%3Cpath fill='%2339ff6a' d='M4 0h3v1H6v1H5v1h2v1H6v1H5v1H4v1H3v1H2V6h1V5h1V4H1V3h1V2h1V1h1z'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
+/* =========================================================
+   THEME
+   ========================================================= */
 :root{
-  --bg:#FAF7F1;
-  --bg-alt:#F1ECE2;
-  --card:#FFFFFF;
-  --ink:#211F26;
-  --ink-dim:#6B6560;
-  --ink-faint:#8C867F;
-  --border:rgba(33,31,38,0.10);
-  --border-strong:rgba(33,31,38,0.18);
-  --violet:#5B4CE0;
-  --violet-deep:#3D2FB0;
-  --violet-tint:#EEEBFC;
-  --coral:#E8592F;
-  --coral-tint:#FBEAE2;
-  --teal:#0F8F78;
-  --teal-tint:#E4F5F0;
-  --gold:#C7891B;
-  --gold-tint:#FBF0DD;
-  --shadow-sm:0 1px 2px rgba(33,31,38,0.06);
-  --shadow-md:0 8px 24px rgba(33,31,38,0.08);
-  --shadow-lg:0 24px 60px rgba(33,31,38,0.14);
-  --radius:20px;
-  --radius-sm:10px;
-  --font-display:'Space Grotesk', sans-serif;
-  --font-body:'Inter', sans-serif;
-  --font-mono:'IBM Plex Mono', monospace;
+  --navy:#070b1f; --navy2:#0d1636; --panel:#0a1231;
+  --blue:#1e90ff; --cyan:#5ef2ff; --green:#39ff6a;
+  --gold:#fabd0f; --red:#d4243f; --qblue:#2c5fb8;
+  --ink:#e8ecff; --muted:#9aa6cf;
+  --pixel:'Press Start 2P', ui-monospace, monospace;
+  --body:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-[data-theme="dark"]{
-  --bg:#17151C;
-  --bg-alt:#1E1B25;
-  --card:#232028;
-  --ink:#F3F0FA;
-  --ink-dim:#B4AEC2;
-  --ink-faint:#8B849C;
-  --border:rgba(243,240,250,0.10);
-  --border-strong:rgba(243,240,250,0.18);
-  --violet:#8B7CFF;
-  --violet-deep:#B3A9FF;
-  --violet-tint:rgba(139,124,255,0.14);
-  --coral:#FF8A62;
-  --coral-tint:rgba(255,138,98,0.14);
-  --teal:#3FCBAE;
-  --teal-tint:rgba(63,203,174,0.14);
-  --gold:#E3AA4E;
-  --gold-tint:rgba(227,170,78,0.14);
-  --shadow-sm:0 1px 2px rgba(0,0,0,0.3);
-  --shadow-md:0 8px 24px rgba(0,0,0,0.35);
-  --shadow-lg:0 24px 60px rgba(0,0,0,0.5);
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--cyan)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* =========================================================
+   GAME STAGE
+   ========================================================= */
+#game{
+  position:relative; height:100vh; height:100dvh; min-height:300px;
+  overflow:hidden; user-select:none; -webkit-user-select:none;
+  touch-action:pan-y;               /* page can still scroll down to the resume */
+  background:var(--navy);
+  --S:4;                            /* CSS px per game pixel (set by JS) */
+  --panelMax:400px;                 /* max billboard height (set by JS) */
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:var(--font-body);
-  background:var(--bg);
-  color:var(--ink);
-  line-height:1.6;
-  overflow-x:hidden;
-  transition:background .35s, color .35s;
+#world{
+  position:absolute; left:0; top:0; height:100%;
+  image-rendering:crisp-edges; image-rendering:pixelated;
 }
-img,svg{display:block;max-width:100%;}
-a{color:inherit;}
-h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.01em;}
+#signs{position:absolute; inset:0; will-change:transform; pointer-events:none}
 
-.wrap{max-width:1080px;margin:0 auto;padding:0 2rem;}
-.field-note{font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-faint);letter-spacing:0.03em;}
-
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.1rem 2rem;
-  background:color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
+/* The kart: a sprite strip used as a background image */
+#kart{
+  position:absolute; left:0; top:0;
+  background-repeat:no-repeat;
+  image-rendering:crisp-edges; image-rendering:pixelated;
+  transform-origin:50% 100%;
+  will-change:transform, background-position;
+  pointer-events:none; z-index:3;
 }
-.nav-mark{display:flex;align-items:center;gap:0.55rem;font-family:var(--font-display);font-weight:700;font-size:1.05rem;}
-.nav-mark-dot{width:10px;height:10px;border-radius:3px;background:var(--violet);transform:rotate(45deg);}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-size:0.88rem;color:var(--ink-dim);text-decoration:none;transition:color .2s;}
-.nav-links a:hover{color:var(--ink);}
-.nav-right{display:flex;align-items:center;gap:0.9rem;}
-.theme-btn{cursor:pointer;background:var(--card);border:1px solid var(--border);color:var(--ink);border-radius:100px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:border-color .2s;}
-.theme-btn:hover{border-color:var(--violet);}
-@media (max-width:760px){.nav-links{display:none;}}
 
-.pill-btn{
-  font-family:var(--font-body);font-weight:600;font-size:0.9rem;
-  padding:0.75rem 1.4rem;border-radius:100px;text-decoration:none;
-  display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;
-  border:1px solid transparent;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+/* =========================================================
+   BILLBOARDS
+   ========================================================= */
+.sign{
+  position:absolute;
+  left:calc(var(--x) * var(--S) * 1px);
+  bottom:calc((225 - 166) * var(--S) * 1px);   /* stands on the verge behind the track */
+  width:min(460px, 90vw);
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center;
+  pointer-events:auto;
+  --accent:var(--cyan);
 }
-.pill-btn.solid{background:var(--violet);color:#fff;}
-.pill-btn.solid:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(91,76,224,0.28);}
-.pill-btn.ghost{background:transparent;color:var(--ink);border-color:var(--border-strong);}
-.pill-btn.ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+.sign--edu{--accent:var(--gold)}
+.sign--exp{--accent:var(--green); width:min(500px,92vw)}
+.sign--res{--accent:#b08cff}
+.sign--proj{--accent:var(--blue); width:min(520px,92vw)}
+.sign--skills{--accent:var(--green); width:min(580px,94vw)}
+.sign--finish{--accent:var(--gold); width:min(300px,80vw)}
 
-#hero{
-  padding:8.5rem 2rem 5rem;
-  display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center;
-  max-width:1180px;margin:0 auto;
+.panel{
+  position:relative; width:100%;
+  max-height:var(--panelMax); overflow-y:auto; overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding:14px 16px 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #101a44, var(--panel));
+  /* chunky pixel frame */
+  border:4px solid #1c2858;
+  box-shadow:
+    0 0 0 4px #050816,
+    inset 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+  opacity:.35; filter:saturate(.3) brightness(.65);
+  transform:translateY(28px) scale(.97);
+  transition:opacity .5s ease, filter .5s ease, transform .6s cubic-bezier(.2,1.5,.4,1), box-shadow .5s ease;
+  scrollbar-width:thin; scrollbar-color:var(--accent) #0a1231;
 }
-.hero-kicker{font-size:0.92rem;color:var(--violet);font-weight:600;margin-bottom:1rem;}
-.hero-name{font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:700;line-height:1.02;margin-bottom:1.1rem;}
-.hero-degree{font-size:1.05rem;color:var(--ink-dim);max-width:480px;margin-bottom:1.6rem;}
-.hero-degree strong{color:var(--ink);font-weight:600;}
-.hero-fields{display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:2.1rem;}
-.field-chip{font-size:0.82rem;padding:0.4rem 0.9rem;border-radius:100px;background:var(--card);border:1px solid var(--border);color:var(--ink-dim);}
-.field-chip.v{background:var(--violet-tint);color:var(--violet-deep);border-color:transparent;}
-.field-chip.c{background:var(--coral-tint);color:var(--coral);border-color:transparent;}
-.field-chip.t{background:var(--teal-tint);color:var(--teal);border-color:transparent;}
-.hero-cta{display:flex;gap:0.9rem;flex-wrap:wrap;}
-
-.hero-art{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
-.hero-art svg{width:100%;height:100%;}
-
-section{padding:5.5rem 2rem;}
-.section-inner{max-width:1080px;margin:0 auto;}
-.section-tag{font-size:0.86rem;font-weight:600;color:var(--violet);margin-bottom:0.7rem;}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap;}
-.section-title{font-size:clamp(1.7rem,3.2vw,2.35rem);font-weight:700;max-width:640px;}
-.section-desc{color:var(--ink-dim);max-width:400px;font-size:0.95rem;}
-.alt{background:var(--bg-alt);}
-
-.about-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:3rem;align-items:start;}
-.about-text p{color:var(--ink-dim);font-size:0.98rem;margin-bottom:1.1rem;max-width:520px;}
-.about-text a{color:var(--violet);font-weight:600;text-decoration:none;}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.4rem;box-shadow:var(--shadow-sm);}
-.stat-num{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--violet);display:block;}
-.stat-lbl{font-size:0.8rem;color:var(--ink-dim);margin-top:0.2rem;}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
-
-.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
-.stack-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.7rem;box-shadow:var(--shadow-sm);}
-.stack-card-head{display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;}
-.stack-dot{width:9px;height:9px;border-radius:50%;}
-.stack-card-title{font-family:var(--font-display);font-weight:700;font-size:1rem;}
-.stack-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
-.stack-pill{font-family:var(--font-mono);font-size:0.74rem;padding:0.35rem 0.75rem;border-radius:8px;background:var(--bg-alt);color:var(--ink-dim);border:1px solid var(--border);}
-[data-theme="dark"] .stack-pill{background:var(--bg);}
-@media(max-width:760px){.stack-grid{grid-template-columns:1fr;}}
-
-.timeline{position:relative;padding-left:2.2rem;}
-.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border-strong);}
-.tl-item{position:relative;padding-bottom:2.4rem;}
-.tl-item:last-child{padding-bottom:0;}
-.tl-dot{position:absolute;left:-2.2rem;top:0.3rem;width:12px;height:12px;border-radius:50%;background:var(--violet);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--violet);}
-.tl-date{font-family:var(--font-mono);font-size:0.76rem;color:var(--violet);margin-bottom:0.3rem;}
-.tl-role{font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin-bottom:0.15rem;}
-.tl-org{font-size:0.86rem;color:var(--coral);margin-bottom:0.6rem;font-weight:500;}
-.tl-bullets{list-style:none;}
-.tl-bullets li{font-size:0.88rem;color:var(--ink-dim);margin-bottom:0.4rem;padding-left:1.1rem;position:relative;}
-.tl-bullets li::before{content:"–";position:absolute;left:0;color:var(--ink-faint);}
-
-.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
-.pcard{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:1.7rem;display:flex;flex-direction:column;gap:1.1rem;
-  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+.sign.lit .panel{
+  opacity:1; filter:none; transform:none;
+  box-shadow:
+    0 0 0 4px #050816,
+    inset 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent) 40%, transparent);
 }
-.pcard.clickable{cursor:pointer;}
-.pcard.clickable:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--border-strong);}
-.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
-.pcard-title{font-family:var(--font-display);font-weight:700;font-size:1.15rem;}
-.pcard-org{font-size:0.78rem;color:var(--ink-faint);margin-top:0.2rem;}
-.pcard-open{font-size:0.76rem;font-weight:600;color:var(--violet);white-space:nowrap;display:flex;align-items:center;gap:0.3rem;}
-.pcard-desc{font-size:0.88rem;color:var(--ink-dim);}
-.pcard-diagram{background:var(--bg-alt);border-radius:var(--radius-sm);padding:0.9rem 1rem;}
-[data-theme="dark"] .pcard-diagram{background:var(--bg);}
-.flow-mini{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-dim);}
-.flow-mini .node{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.55rem;}
-.flow-mini .arrow{color:var(--ink-faint);}
-.pcard-chips{display:flex;flex-wrap:wrap;gap:0.4rem;}
-.pchip{font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:6px;background:var(--violet-tint);color:var(--violet-deep);}
-@media(max-width:760px){.projects-grid{grid-template-columns:1fr;}}
+/* marquee bulbs along the top of each sign */
+.bulbs{display:flex; justify-content:space-between; margin:-6px -4px 10px}
+.bulbs i{width:6px;height:6px;background:#2a3157;box-shadow:0 0 0 1px #050816}
+.sign.lit .bulbs i{background:var(--accent); box-shadow:0 0 6px var(--accent); animation:bulb 1.6s steps(1) infinite}
+.sign.lit .bulbs i:nth-child(odd){animation-delay:.8s}
+@keyframes bulb{50%{background:#fff3b0;box-shadow:0 0 8px #fff3b0}}
 
-.contact-card{
-  background:var(--ink);color:var(--bg);border-radius:28px;
-  padding:3.2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;
+/* posts */
+.legs{width:70%; height:calc(var(--S) * 12px); display:flex; justify-content:space-between}
+.legs i{width:max(6px, calc(var(--S)*2px)); height:100%;
+  background:repeating-linear-gradient(180deg,#5b6485 0 6px,#3b4262 6px 12px); box-shadow:0 0 0 2px #050816}
+
+.tag{font-family:var(--pixel); font-size:9px; letter-spacing:.08em; color:var(--accent); margin:0 0 8px}
+.sign h2{font-family:var(--pixel); font-size:clamp(11px, .55vw + 8px, 15px); line-height:1.5; margin:0 0 8px; color:#fff;
+  text-shadow:2px 2px 0 #050816, 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent)}
+.sign h3{font-family:var(--pixel); font-size:10px; line-height:1.6; margin:12px 0 4px; color:var(--accent)}
+.sign p,.sign li{font-size:14px; line-height:1.5; margin:0 0 6px; color:#d7ddf7}
+.sign ul{margin:4px 0 6px; padding-left:18px}
+.sign li::marker{content:'▸ '; color:var(--accent)}
+.meta{font-size:12.5px; color:var(--muted); margin:0 0 6px}
+.kbd{display:inline-block; font-family:var(--pixel); font-size:9px; padding:4px 6px; margin:0 1px; background:#1c2858; border-bottom:3px solid #050816; color:#fff}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px; padding:0; list-style:none}
+.chips li{margin:0; font-size:12px; padding:3px 8px; background:#16204d; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); color:#e8ecff}
+.chips li::marker{content:''}
+.btn{display:inline-block; font-family:var(--pixel); font-size:10px; line-height:1.4; text-decoration:none; color:#050816;
+  background:var(--accent); padding:9px 12px; border:0; box-shadow:inset -3px -3px 0 rgba(0,0,0,.35), 0 0 0 3px #050816; cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:#1c2858; color:#fff}
+
+/* Pit-stop garage look for EXPERIENCE */
+.garage-roof{height:14px; margin:-14px -16px 12px;
+  background:repeating-linear-gradient(90deg, var(--gold) 0 16px, #050816 16px 32px)}
+.pit-num{float:right; font-family:var(--pixel); font-size:9px; color:#050816; background:var(--gold); padding:4px 6px}
+.role{border-left:4px solid var(--accent); padding-left:10px; margin:10px 0}
+.role.compact p{font-size:13px}
+
+/* Projects */
+.proj{padding:8px 10px; margin:8px 0; background:rgba(30,144,255,.07); border:1px solid rgba(30,144,255,.3)}
+.proj h3{margin:0 0 4px}
+.proj a{font-size:13px}
+
+/* Skills as a gauge cluster */
+.cluster{display:grid; grid-template-columns:repeat(2, 1fr); gap:10px}
+.gauge{background:#070d26; border:2px solid #1c2858; padding:8px; text-align:center}
+.gauge svg{width:100%; max-width:120px; height:auto; display:block; margin:0 auto}
+.needle{transform-origin:32px 34px; transform:rotate(-120deg); transition:transform 1.2s cubic-bezier(.3,1.6,.5,1) .2s}
+.sign.lit .needle{transform:rotate(var(--a))}
+.g-label{font-family:var(--pixel); font-size:8.5px; line-height:1.5; color:var(--accent); margin:4px 0}
+.gauge .chips{justify-content:center}
+.gauge .chips li{font-size:11.5px}
+
+/* Finish sign */
+.checker{height:12px; margin:-14px -16px 10px; background:conic-gradient(#fff 25%, #050816 0 50%, #fff 0 75%, #050816 0) 0 0/12px 12px}
+
+/* =========================================================
+   HUD
+   ========================================================= */
+#hud{position:absolute; left:max(10px, env(safe-area-inset-left)); top:10px; display:flex; gap:8px; z-index:5; pointer-events:none}
+#hud-right{position:absolute; right:max(10px, env(safe-area-inset-right)); top:10px; display:flex; gap:8px; align-items:flex-start; z-index:6}
+.hud-box{background:rgba(5,8,22,.82); border:3px solid #1c2858; box-shadow:0 0 0 2px #050816; padding:6px 8px; font-family:var(--pixel); color:#fff}
+.hud-label{display:block; font-size:7px; color:var(--muted); margin-bottom:5px; letter-spacing:.06em}
+.batt-row{display:flex; align-items:center; gap:6px}
+.cell{position:relative; width:116px; height:16px; border:2px solid #cfd6f5; background:#0b1030}
+.cell::after{content:''; position:absolute; right:-6px; top:3px; width:4px; height:6px; background:#cfd6f5}
+#socFill{position:absolute; left:1px; top:1px; bottom:1px; width:0; background:var(--green); box-shadow:0 0 8px var(--green); transition:background .3s}
+.cell .grid{position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 9.6px, #0b1030 9.6px 11.2px)}
+#socText{font-size:9px; min-width:4ch; text-align:right}
+.speed{display:flex; flex-direction:column; align-items:flex-end; justify-content:center}
+#spd{font-size:15px; color:var(--cyan); text-shadow:0 0 8px rgba(94,242,255,.6)}
+.speed small{font-size:7px; color:var(--muted); margin-top:4px}
+.hud-btn{pointer-events:auto; cursor:pointer; font-family:var(--pixel); font-size:8px; line-height:1.3; text-decoration:none; color:#fff}
+.hud-btn:hover{border-color:var(--cyan)}
+.skip .short{display:none}
+
+#hint{position:absolute; left:50%; bottom:calc(var(--S) * 1px + 8px); transform:translateX(-50%); z-index:4;
+  font-family:var(--pixel); font-size:9px; line-height:1.6; color:#fff; text-align:center; background:rgba(5,8,22,.8); padding:6px 10px;
+  border:2px solid #1c2858; transition:opacity .6s; white-space:nowrap; pointer-events:none}
+#hint.gone{opacity:0}
+
+/* =========================================================
+   TOUCH CONTROLS (shown on touch devices)
+   ========================================================= */
+#touch{display:none}
+.touch-on #touch{display:block}
+.tbtn{position:absolute; bottom:max(14px, env(safe-area-inset-bottom)); z-index:6; width:72px; height:72px;
+  border:3px solid rgba(94,242,255,.7); background:rgba(5,8,22,.55); color:#fff; font-size:28px; line-height:1;
+  touch-action:none; -webkit-tap-highlight-color:transparent; box-shadow:0 0 0 2px #050816}
+.tbtn.down{background:rgba(30,144,255,.55)}
+#tLeft{left:max(14px, env(safe-area-inset-left))}
+#tRight{right:max(14px, env(safe-area-inset-right))}
+/* while an arrow is held, swiping up turns on boost */
+.tbtn::after{content:'▲ BOOST'; position:absolute; left:50%; bottom:100%; transform:translate(-50%, -6px);
+  font-family:var(--pixel); font-size:7px; white-space:nowrap; color:rgba(57,255,106,.75); opacity:0; transition:opacity .2s}
+.tbtn.down::after{opacity:1}
+.tbtn.boost{background:rgba(57,255,106,.45); border-color:var(--green); box-shadow:0 0 0 2px #050816, 0 0 18px var(--green); transform:translateY(-6px)}
+.tbtn.boost::after{content:'⚡ BOOST'; color:#fff; opacity:1}
+.touch-on #hint{bottom:auto; top:64px}
+
+/* =========================================================
+   FINISH: charge overlay + contact dialog
+   ========================================================= */
+.overlay{position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:rgba(3,5,15,.55)}
+.overlay[hidden]{display:none}
+#charge{background:transparent; pointer-events:none}
+.bigbatt{text-align:center; font-family:var(--pixel); color:#fff; text-shadow:2px 2px 0 #050816}
+.bigbatt .shell{position:relative; width:min(260px,70vw); height:70px; margin:12px auto; border:6px solid #e8ecff; background:#0b1030; box-shadow:0 0 0 4px #050816}
+.bigbatt .shell::after{content:''; position:absolute; right:-18px; top:18px; width:10px; height:22px; background:#e8ecff; box-shadow:0 0 0 4px #050816}
+#bigFill{position:absolute; left:4px; top:4px; bottom:4px; width:0; background:var(--green); box-shadow:0 0 20px var(--green)}
+.bigbatt .shell .grid{position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 22px, #0b1030 22px 26px)}
+#chargeText{font-size:12px; line-height:1.8}
+
+.dialog{position:relative; width:min(480px, 100%); max-height:100%; overflow:auto; padding:18px 18px 16px;
+  background:linear-gradient(180deg,#101a44,var(--panel)); border:4px solid #1c2858;
+  box-shadow:0 0 0 4px #050816, 0 0 40px rgba(57,255,106,.35); --accent:var(--green)}
+.dialog h2{font-family:var(--pixel); font-size:15px; line-height:1.5; margin:0 0 10px; color:#fff}
+.dialog p{margin:0 0 12px; color:#d7ddf7; line-height:1.5}
+.contact-list{list-style:none; margin:0 0 14px; padding:0; display:grid; gap:8px}
+.contact-list a{display:flex; gap:10px; align-items:center; padding:10px 12px; background:#16204d; border:2px solid #1c2858; text-decoration:none; color:#fff; font-size:14px; word-break:break-word}
+.contact-list a:hover,.contact-list a:focus-visible{border-color:var(--green)}
+.contact-list b{font-family:var(--pixel); font-size:8px; color:var(--green); min-width:72px}
+.dialog .actions{display:flex; gap:10px; flex-wrap:wrap}
+
+/* =========================================================
+   PLAIN RESUME (text-only, recruiter / screen-reader friendly)
+   ========================================================= */
+#resume{background:#f6f7fb; color:#14172a; padding:48px 20px 64px}
+#resume .wrap{max-width:820px; margin:0 auto}
+#resume h1{font-size:30px; margin:0 0 4px}
+#resume h2{font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#2c5fb8; border-bottom:2px solid #d8dcec; padding-bottom:6px; margin:32px 0 12px}
+#resume h3{font-size:16px; margin:14px 0 2px}
+#resume p,#resume li{font-size:15px; line-height:1.6}
+#resume .sub{color:#4a5070; font-size:14px; margin:0 0 4px}
+#resume a{color:#1f4fa8}
+#resume .back{display:inline-block; margin-top:28px}
+#resume ul{padding-left:20px; margin:6px 0}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:560px){
+  .skip .long{display:none} .skip .short{display:inline}
+  .cell{width:84px}
+  .cell .grid{background:repeating-linear-gradient(90deg, transparent 0 6.8px, #0b1030 6.8px 8.4px)}
+  .sign p,.sign li{font-size:13.5px}
+  #hint{font-size:8px; white-space:normal; width:86vw}
 }
-[data-theme="dark"] .contact-card{background:var(--violet-tint);color:var(--ink);}
-.contact-card h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:420px;}
-.contact-links{display:flex;flex-direction:column;gap:0.7rem;align-items:flex-start;}
-.contact-links a{font-size:0.95rem;text-decoration:none;color:inherit;opacity:0.9;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid rgba(255,255,255,0.25);padding-bottom:0.15rem;transition:opacity .2s;}
-[data-theme="dark"] .contact-links a{border-bottom-color:var(--border-strong);}
-.contact-links a:hover{opacity:1;}
-
-footer{text-align:center;padding:2.5rem 2rem;font-size:0.78rem;color:var(--ink-faint);}
-footer span{color:var(--violet);font-weight:600;}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
-.reveal.visible{opacity:1;transform:none;}
-
-#overlay{
-  position:fixed;inset:0;z-index:500;background:var(--bg);
-  overflow-y:auto;display:none;
+@media (max-height:460px){
+  #hud,#hud-right{top:6px}
+  .hud-box{padding:4px 6px}
+  .hud-label{display:none}
+  #spd{font-size:12px}
+  .panel{padding:10px 12px}
+  .sign h2{font-size:11px}
+  .sign p,.sign li{font-size:12.5px}
+  .tag{margin-bottom:4px}
+  .tbtn{width:58px; height:58px; font-size:22px}
+  .touch-on #hint{top:44px}
+  .cluster{grid-template-columns:repeat(4,1fr); gap:6px}
+  .gauge .chips li{font-size:10.5px; padding:2px 5px}
 }
-#overlay.open{display:block;}
-.case-topbar{
-  position:sticky;top:0;z-index:5;background:color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;
-}
-.close-btn{
-  display:flex;align-items:center;gap:0.5rem;background:var(--card);border:1px solid var(--border);
-  border-radius:100px;padding:0.55rem 1.1rem;font-size:0.85rem;font-weight:600;cursor:pointer;color:var(--ink);
-}
-.close-btn:hover{border-color:var(--ink);}
-.case-inner{max-width:840px;margin:0 auto;padding:3rem 2rem 6rem;}
-.case-eyebrow{font-family:var(--font-mono);font-size:0.78rem;color:var(--violet);margin-bottom:0.9rem;}
-.case-title{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:0.6rem;}
-.case-sub{color:var(--ink-dim);font-size:1.05rem;max-width:520px;margin-bottom:2.2rem;}
-.case-hero{
-  border-radius:var(--radius);overflow:hidden;margin-bottom:0.6rem;
-  background:var(--bg-alt);aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;
-}
-.case-hero svg{width:70%;height:70%;}
 
-.case-sec{margin-bottom:3.4rem;margin-top:2.8rem;}
-.case-sec-num{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-faint);margin-bottom:0.6rem;}
-.case-sec-title{font-size:1.35rem;font-weight:700;font-family:var(--font-display);margin-bottom:1.1rem;max-width:520px;}
-.case-sec p{color:var(--ink-dim);font-size:0.97rem;max-width:560px;}
-.case-sec ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 1.2rem;}
-.case-sec ul li{font-size:0.92rem;color:var(--ink);padding-left:1.2rem;position:relative;}
-.case-sec ul li::before{content:"";position:absolute;left:0;top:0.5em;width:6px;height:6px;border-radius:50%;background:var(--violet);}
-
-.flow{display:flex;flex-direction:column;align-items:flex-start;gap:0;}
-.flow-node{
-  font-family:var(--font-mono);font-size:0.85rem;background:var(--card);border:1px solid var(--border-strong);
-  border-radius:10px;padding:0.7rem 1.2rem;box-shadow:var(--shadow-sm);
+/* Reduced motion: no rise animation, no blinking bulbs (parallax + sparks are disabled in JS) */
+@media (prefers-reduced-motion: reduce){
+  .panel,.needle,#hint,#socFill{transition:none !important}
+  .sign.lit .bulbs i{animation:none}
+  .panel{transform:none}
 }
-.flow-arrow{font-family:var(--font-mono);color:var(--ink-faint);padding:0.35rem 0 0.35rem 1.4rem;font-size:0.85rem;}
-.flow-branch-row{display:flex;align-items:center;gap:0;position:relative;}
-.flow-branch-off{margin-left:2.2rem;display:flex;align-items:center;gap:0.6rem;}
-.flow-branch-off .flow-arrow{padding:0;}
-.flow-branch-off .flow-node{background:var(--bg-alt);border-style:dashed;font-size:0.78rem;color:var(--ink-dim);}
-
-.deepdive{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem 2rem;}
-.dd-level{margin-bottom:0;}
-.dd-level-label{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-faint);margin-bottom:0.4rem;display:flex;align-items:center;gap:0.5rem;}
-.dd-level-label .who{background:var(--violet-tint);color:var(--violet-deep);padding:0.15rem 0.55rem;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:0.7rem;}
-.dd-level1-text{font-size:1rem;color:var(--ink);max-width:520px;}
-.dd-expand-btn{
-  margin-top:1rem;background:transparent;border:1px solid var(--border-strong);color:var(--ink);
-  padding:0.55rem 1.1rem;border-radius:100px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:var(--font-body);
-}
-.dd-expand-btn:hover{border-color:var(--violet);color:var(--violet);}
-.dd-body{display:none;padding-top:1.4rem;border-top:1px solid var(--border);margin-top:1.4rem;}
-.dd-body.open{display:block;}
-.dd-tabs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.3rem;}
-.dd-tab{
-  font-family:var(--font-mono);font-size:0.76rem;padding:0.45rem 0.9rem;border-radius:8px;
-  border:1px solid var(--border);background:var(--bg-alt);color:var(--ink-dim);cursor:pointer;
-}
-[data-theme="dark"] .dd-tab{background:var(--bg);}
-.dd-tab.active{background:var(--violet);border-color:var(--violet);color:#fff;}
-.dd-tab-panel{display:none;font-size:0.9rem;color:var(--ink-dim);}
-.dd-tab-panel.active{display:block;}
-.dd-tab-panel h4{font-family:var(--font-display);font-size:0.95rem;color:var(--ink);margin-bottom:0.5rem;}
-
-.case-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;}
-.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.4rem;text-align:left;}
-.result-card .rv{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--coral);display:block;}
-.result-card .rl{font-size:0.78rem;color:var(--ink-dim);margin-top:0.3rem;}
-
-.build-tl{display:flex;gap:0;overflow-x:auto;padding-bottom:0.5rem;}
-.bt-item{flex:0 0 190px;position:relative;padding:1.2rem 1rem 0 0;border-top:2px solid var(--border-strong);}
-.bt-item::before{content:"";position:absolute;top:-5px;left:0;width:10px;height:10px;border-radius:50%;background:var(--teal);}
-.bt-date{font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);margin-bottom:0.3rem;}
-.bt-label{font-size:0.85rem;color:var(--ink);}
-
-.case-media-note{font-size:0.78rem;color:var(--ink-faint);margin-bottom:1.6rem;font-family:var(--font-mono);}
-
-@media(max-width:640px){
-  #hero{grid-template-columns:1fr;padding-top:7rem;}
-  .about-grid,.stack-grid{grid-template-columns:1fr;}
-  .case-sec ul{grid-template-columns:1fr;}
-  .contact-card{flex-direction:column;align-items:flex-start;}
-}
+@media print{ #game{display:none} #resume{padding:0} }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-mark"><span class="nav-mark-dot"></span>Shahzaib Ahmad</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#stack">Toolkit</a></li>
-    <li><a href="#timeline">Timeline</a></li>
-    <li><a href="#projects">Projects</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
-    <a href="#contact" class="pill-btn solid" style="padding:0.55rem 1.1rem;font-size:0.82rem;">Get in touch</a>
-  </div>
-</nav>
+<main>
+  <!-- ======================= THE GAME ======================= -->
+  <section id="game" aria-label="Interactive portfolio: drive the electric kart past each billboard">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div id="signs"></div>
+    <div id="kart" aria-hidden="true"></div>
 
-<section id="hero">
-  <div>
-    <div class="hero-kicker">Mechatronics Engineering · Queen's University</div>
-    <h1 class="hero-name">Shahzaib<br>Ahmad</h1>
-    <p class="hero-degree">BASc, Mechatronics Engineering (2024–2028). I build <strong>where hardware meets code</strong> — from embedded neural networks to the electrical systems that move a vehicle.</p>
-    <div class="hero-fields">
-      <span class="field-chip v">Robotics</span>
-      <span class="field-chip c">Electric Vehicles</span>
-      <span class="field-chip t">Embedded Systems</span>
-      <span class="field-chip">Machine Learning</span>
-    </div>
-    <div class="hero-cta">
-      <a href="#projects" class="pill-btn solid">View projects</a>
-      <a href="#timeline" class="pill-btn ghost">View timeline</a>
-    </div>
-  </div>
-  <div class="hero-art">
-    <svg viewBox="0 0 400 400" fill="none">
-      <circle cx="200" cy="200" r="180" fill="var(--violet-tint)"/>
-      <rect x="120" y="90" width="160" height="110" rx="14" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2"/>
-      <circle cx="150" cy="120" r="6" fill="var(--coral)"/>
-      <circle cx="170" cy="120" r="6" fill="var(--teal)"/>
-      <circle cx="190" cy="120" r="6" fill="var(--gold)"/>
-      <line x1="130" y1="150" x2="270" y2="150" stroke="var(--border-strong)" stroke-width="2"/>
-      <line x1="130" y1="165" x2="240" y2="165" stroke="var(--border-strong)" stroke-width="2"/>
-      <line x1="130" y1="180" x2="255" y2="180" stroke="var(--border-strong)" stroke-width="2"/>
-      <line x1="200" y1="200" x2="200" y2="250" stroke="var(--violet)" stroke-width="3"/>
-      <circle cx="200" cy="270" r="24" fill="var(--card)" stroke="var(--violet)" stroke-width="3"/>
-      <circle cx="200" cy="270" r="6" fill="var(--violet)"/>
-      <line x1="90" y1="270" x2="176" y2="270" stroke="var(--violet)" stroke-width="3"/>
-      <line x1="224" y1="270" x2="310" y2="270" stroke="var(--violet)" stroke-width="3"/>
-      <circle cx="80" cy="270" r="14" fill="var(--coral)"/>
-      <circle cx="320" cy="270" r="14" fill="var(--teal)"/>
-    </svg>
-  </div>
-</section>
-
-<section id="about">
-  <div class="section-inner">
-    <div class="section-tag">About</div>
-    <h2 class="section-title reveal" style="margin-bottom:2.6rem;">A bit about me</h2>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <p>I'm a mechatronics engineering student at Queen's University, drawn to the point where a line of code turns into a physical motion — a motor spinning up, a wheel correcting course, a battery deciding how much current to send where.</p>
-        <p>Most of my time goes into three things: leading the electrical architecture of an electric go-kart, deploying machine learning models onto microcontrollers with almost no memory to spare, and building small autonomous robots that have to make decisions in real time.</p>
-        <p>Outside of engineering, I'm a stats enthusiast and a die-hard Leafs fan (still believing).</p>
-        <div style="display:flex;gap:0.9rem;margin-top:1.5rem;">
-          <a href="https://github.com/ShahzaibA3" target="_blank">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/shahzaib--ahmad" target="_blank">LinkedIn ↗</a>
-        </div>
+    <div id="hud">
+      <div class="hud-box" id="battery" role="progressbar" aria-label="Battery state of charge, shows track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="hud-label">BATTERY · SOC</span>
+        <div class="batt-row"><div class="cell"><div id="socFill"></div><div class="grid"></div></div><span id="socText">0%</span></div>
       </div>
-      <div class="stat-grid">
-        <div class="stat-card"><span class="stat-num">7+</span><span class="stat-lbl">Projects built</span></div>
-        <div class="stat-card"><span class="stat-num">10+</span><span class="stat-lbl">Engineers led</span></div>
-        <div class="stat-card"><span class="stat-num">3</span><span class="stat-lbl">Embedded platforms</span></div>
-        <div class="stat-card"><span class="stat-num">QU</span><span class="stat-lbl">Queen's University</span></div>
+      <div class="hud-box speed" aria-hidden="true"><span class="hud-label">SPEED</span><span id="spd">000</span><small>km/h</small></div>
+    </div>
+
+    <div id="hud-right">
+      <button class="hud-box hud-btn" id="mute" aria-pressed="false" type="button">SND ON</button>
+      <a class="hud-box hud-btn skip" href="#resume"><span class="long">Skip the game · view plain resume</span><span class="short">Plain resume</span></a>
+    </div>
+
+    <div id="hint" aria-hidden="true"></div>
+
+    <div id="touch" aria-hidden="true">
+      <button class="tbtn" id="tLeft" type="button" tabindex="-1">◀</button>
+      <button class="tbtn" id="tRight" type="button" tabindex="-1">▶</button>
+    </div>
+
+    <div class="overlay" id="charge" hidden aria-live="polite">
+      <div class="bigbatt">
+        <div id="chargeText">CHARGING…</div>
+        <div class="shell"><div id="bigFill"></div><div class="grid"></div></div>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="stack" class="alt">
-  <div class="section-inner">
-    <div class="section-head">
-      <div>
-        <div class="section-tag">Toolkit</div>
-        <h2 class="section-title reveal">What I build with</h2>
-      </div>
-      <p class="section-desc reveal">Software, hardware, and the tools I reach for to get an idea from a whiteboard to a working system.</p>
+    <div class="overlay" id="contact" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <div class="dialog" id="contactBody"></div>
     </div>
-    <div class="stack-grid reveal">
-      <div class="stack-card">
-        <div class="stack-card-head"><span class="stack-dot" style="background:var(--violet);"></span><span class="stack-card-title">Languages</span></div>
-        <div class="stack-pills">
-          <span class="stack-pill">Python</span><span class="stack-pill">C</span><span class="stack-pill">C++</span>
-          <span class="stack-pill">Java</span><span class="stack-pill">Verilog</span>
-        </div>
-      </div>
-      <div class="stack-card">
-        <div class="stack-card-head"><span class="stack-dot" style="background:var(--coral);"></span><span class="stack-card-title">Hardware &amp; embedded</span></div>
-        <div class="stack-pills">
-          <span class="stack-pill">ESP32</span><span class="stack-pill">Arduino</span><span class="stack-pill">ItsyBitsy M0</span>
-          <span class="stack-pill">Raspberry Pi</span><span class="stack-pill">CAD</span><span class="stack-pill">CAN Bus</span>
-          <span class="stack-pill">LiDAR</span><span class="stack-pill">IMU</span>
-        </div>
-      </div>
-      <div class="stack-card">
-        <div class="stack-card-head"><span class="stack-dot" style="background:var(--teal);"></span><span class="stack-card-title">AI &amp; data</span></div>
-        <div class="stack-pills">
-          <span class="stack-pill">TensorFlow</span><span class="stack-pill">PyTorch</span><span class="stack-pill">TFLite Micro</span>
-          <span class="stack-pill">Pandas</span><span class="stack-pill">Model Quantization</span>
-        </div>
-      </div>
-      <div class="stack-card">
-        <div class="stack-card-head"><span class="stack-dot" style="background:var(--gold);"></span><span class="stack-card-title">Tools &amp; platforms</span></div>
-        <div class="stack-pills">
-          <span class="stack-pill">Linux</span><span class="stack-pill">ROS</span><span class="stack-pill">Gazebo</span>
-          <span class="stack-pill">RViz</span><span class="stack-pill">Git / GitHub</span><span class="stack-pill">SSH</span>
-        </div>
-      </div>
+  </section>
+
+  <!-- ======================= PLAIN RESUME ======================= -->
+  <section id="resume" aria-label="Plain text resume">
+    <div class="wrap" id="resumeBody">
+      <noscript><p>Shahzaib Ahmad · Mechatronics Engineering, Queen's University · shahzaib.ahmad@queensu.ca</p></noscript>
     </div>
-  </div>
-</section>
-
-<section id="timeline">
-  <div class="section-inner">
-    <div class="section-tag">Timeline</div>
-    <h2 class="section-title reveal" style="margin-bottom:2.6rem;">Where I've been</h2>
-    <div class="timeline reveal">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">Jul 2026 — Present</div>
-        <div class="tl-role">Electrical Team Lead</div>
-        <div class="tl-org">Queen's Relectric — Electric Vehicle Design Team</div>
-        <ul class="tl-bullets">
-          <li>Leading a team of 10+ students, running the meetings that set goals, manage timelines, and coordinate deliverables across workstreams.</li>
-          <li>Redesigning the go-kart's electrical architecture — a smart CAN-enabled PDU, regenerative braking control, and a custom battery system.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--coral);box-shadow:0 0 0 2px var(--coral);"></div>
-        <div class="tl-date">May 2026 — Aug 2026</div>
-        <div class="tl-role">Engineering Intern</div>
-        <div class="tl-org">Soil Engineers Ltd. · Richmond Hill, ON</div>
-        <ul class="tl-bullets">
-          <li>Collected, analyzed, and interpreted engineering data to support field investigations and technical decisions.</li>
-          <li>Built Excel tools and automated templates to organize and visualize datasets for project reporting.</li>
-          <li>Ran QA checks on technical documentation, catching inconsistencies before submission.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--teal);box-shadow:0 0 0 2px var(--teal);"></div>
-        <div class="tl-date">Sep 2025 — Present</div>
-        <div class="tl-role">Machine Learning Engineer</div>
-        <div class="tl-org">QMIND — Machine Intelligence &amp; Neuroevolution Design</div>
-        <ul class="tl-bullets">
-          <li>Working in a cross-functional team of 6 to design and prototype TinyNav, an autonomous navigation robot running ML inference under severe hardware constraints.</li>
-          <li>Presented project feasibility to 50+ stakeholders to secure support.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-date">2024 — Present</div>
-        <div class="tl-role">Mechatronics Engineering Student</div>
-        <div class="tl-org">Queen's University · Kingston, ON</div>
-        <p style="font-size:0.88rem;color:var(--ink-dim);">BASc, Applied Science (2024–2028). Relevant coursework: Computer Architecture, Electronics, Circuits, Data Structures &amp; Algorithms, Linear Algebra.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects" class="alt">
-  <div class="section-inner">
-    <div class="section-head">
-      <div>
-        <div class="section-tag">Projects</div>
-        <h2 class="section-title reveal">Things I've built</h2>
-      </div>
-      <p class="section-desc reveal">Four of these open into full case studies — click a card to go deeper.</p>
-    </div>
-    <div class="projects-grid reveal" id="projectsGrid"></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-inner">
-    <div class="contact-card reveal">
-      <h2>Let's build something that moves.</h2>
-      <div class="contact-links">
-        <a href="mailto:shahzaib.ahmad@queensu.ca">✉ shahzaib.ahmad@queensu.ca</a>
-        <a href="https://www.linkedin.com/in/shahzaib--ahmad" target="_blank">in LinkedIn</a>
-        <a href="https://github.com/ShahzaibA3" target="_blank">⌥ GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>Designed &amp; built by <span>Shahzaib Ahmad</span> · © 2026</footer>
-
-<div id="overlay">
-  <div class="case-topbar">
-    <button class="close-btn" id="closeBtn">← Back to projects</button>
-    <div class="field-note" id="overlayCounter"></div>
-  </div>
-  <div class="case-inner" id="caseInner"></div>
-</div>
+  </section>
+</main>
 
 <script>
-const btn = document.getElementById('themeBtn');
-const root = document.documentElement;
-const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
-root.setAttribute('data-theme', saved);
-btn.textContent = saved === 'dark' ? '☀️' : '🌙';
-btn.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  btn.textContent = next === 'dark' ? '☀️' : '🌙';
-});
+'use strict';
 
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+/* =====================================================================
+   1. PORTFOLIO CONTENT  — edit everything here, no game code needed.
+   ===================================================================== */
+const CONTENT = {
+  name: "Shahzaib Ahmad",
+  greeting: "HELLO, I'M SHAHZAIB",
+  intro: "Mechatronics Engineering student at Queen's University, leading high-voltage electrical design for an electric go-kart.",
+  links: {
+    email:    "shahzaib.ahmad@queensu.ca",
+    linkedin: "https://www.linkedin.com/in/shahzaib--ahmad",
+    github:   "https://github.com/YOUR-GITHUB-USERNAME",      // TODO: your GitHub profile
+    resume:   "Shahzaib_Ahmad_Resume.pdf"                      // put the PDF next to index.html
+  },
 
-function flowHTML(steps, branch){
-  let html = '<div class="flow">';
-  steps.forEach((s, i) => {
-    if (branch && branch.afterIndex === i) {
-      html += '<div class="flow-branch-row"><div class="flow-node">' + s + '</div></div>';
-      html += '<div class="flow-branch-off"><span class="flow-arrow">&#8618;</span><div class="flow-node">' + branch.label + '</div></div>';
-    } else {
-      html += '<div class="flow-node">' + s + '</div>';
+  education: {
+    degree: "BASc, Mechatronics Engineering",
+    school: "Queen's University",
+    location: "Kingston, Ontario",
+    years: "2024 – 2028",
+    courses: ["Automatic Control", "Sensors & Actuators", "Microprocessors & Embedded Systems", "Linear Algebra"],
+    awards: []          // e.g. ["Dean's List 2025"] — section hides itself when empty
+  },
+
+  // First entry is the featured "pit stop"; the rest show compactly underneath.
+  experience: [
+    {
+      role: "Electrical Team Lead",
+      org: "Queen's Relectric (EV Design Team)",
+      dates: "July 2026 – Present",
+      location: "Kingston, ON",
+      summary: "High-voltage electrical design for the team's electric go-kart.",
+      bullets: [
+        "Lead a 20+ member electrical team redesigning the go-kart's power architecture: setting milestones, running design reviews, and coordinating battery, powertrain and controls subteams.",
+        "Overseeing R&D for a CAN-enabled power distribution unit with current monitoring and fault protection.",
+        "Directing R&D for a custom battery system and regenerative-braking controls, modelled in Simulink, while following HV safety SOPs (grounding, PPE) during servicing and testing."
+      ]
+    },
+    {
+      role: "Engineering Intern",
+      org: "Soil Engineers Ltd.",
+      dates: "May 2026 – Aug 2026",
+      location: "Richmond Hill, ON",
+      bullets: [
+        "Built Excel tools and automated templates to organize, analyze and visualize project datasets.",
+        "Ran QA checks on technical documentation, catching inconsistencies before submission."
+      ]
+    },
+    {
+      role: "Mechatronics Engineer",
+      org: "QMIND (Queen's Machine Intelligence & Neuroevolution Design)",
+      dates: "Sept 2025 – May 2026",
+      location: "Kingston, ON",
+      bullets: [
+        "Co-designed TinyNav, an autonomous navigation robot running ML inference on severely constrained hardware, in a cross-functional team of 6."
+      ]
     }
-    if (i < steps.length - 1) html += '<div class="flow-arrow">&#8595;</div>';
-  });
-  html += '</div>';
-  return html;
-}
-function miniFlowHTML(steps){
-  return '<div class="flow-mini">' + steps.map(function(s,i){
-    return '<span class="node">' + s + '</span>' + (i < steps.length - 1 ? '<span class="arrow">&#8594;</span>' : '');
-  }).join('') + '</div>';
-}
+  ],
 
-const heroIllustrations = {
-  gokart: '<svg viewBox="0 0 400 200" fill="none">' +
-    '<rect x="40" y="120" width="60" height="40" rx="6" fill="var(--coral-tint)" stroke="var(--coral)" stroke-width="2"/>' +
-    '<text x="70" y="145" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--coral)">72V</text>' +
-    '<line x1="100" y1="140" x2="160" y2="140" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="160" y="115" width="60" height="50" rx="6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2"/>' +
-    '<text x="190" y="145" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--ink)">PDU</text>' +
-    '<line x1="220" y1="140" x2="280" y2="140" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="280" y="120" width="55" height="40" rx="6" fill="var(--violet-tint)" stroke="var(--violet)" stroke-width="2"/>' +
-    '<text x="307" y="145" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--violet-deep)">Motor</text>' +
-    '<line x1="190" y1="115" x2="190" y2="70" stroke="var(--ink-faint)" stroke-width="2" stroke-dasharray="4 3"/>' +
-    '<rect x="150" y="40" width="80" height="30" rx="6" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="2"/>' +
-    '<text x="190" y="59" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--teal)">Aux Loads</text>' +
-    '</svg>',
-  rover: '<svg viewBox="0 0 400 200" fill="none">' +
-    '<circle cx="90" cy="150" r="18" fill="var(--card)" stroke="var(--border-strong)" stroke-width="3"/>' +
-    '<circle cx="310" cy="150" r="18" fill="var(--card)" stroke="var(--border-strong)" stroke-width="3"/>' +
-    '<rect x="90" y="90" width="220" height="55" rx="10" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2"/>' +
-    '<rect x="170" y="50" width="14" height="45" fill="var(--ink-faint)"/>' +
-    '<rect x="150" y="35" width="55" height="18" rx="4" fill="var(--violet-tint)" stroke="var(--violet)" stroke-width="2"/>' +
-    '<circle cx="130" cy="80" r="8" fill="var(--coral)"/>' +
-    '<circle cx="270" cy="80" r="8" fill="var(--teal)"/>' +
-    '<text x="200" y="122" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--ink)">5-DOF Arm + Sensors</text>' +
-    '</svg>',
-  tinynav: '<svg viewBox="0 0 400 200" fill="none">' +
-    '<rect x="30" y="80" width="60" height="40" rx="6" fill="var(--coral-tint)" stroke="var(--coral)" stroke-width="2"/>' +
-    '<text x="60" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--coral)">Camera</text>' +
-    '<line x1="90" y1="100" x2="140" y2="100" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="140" y="80" width="70" height="40" rx="6" fill="var(--violet-tint)" stroke="var(--violet)" stroke-width="2"/>' +
-    '<text x="175" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--violet-deep)">Neural Net</text>' +
-    '<line x1="210" y1="100" x2="260" y2="100" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="260" y="80" width="55" height="40" rx="6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2"/>' +
-    '<text x="287" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--ink)">ESP32</text>' +
-    '<line x1="315" y1="100" x2="345" y2="100" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<circle cx="365" cy="100" r="16" fill="var(--teal-tint)" stroke="var(--teal)" stroke-width="2"/>' +
-    '<text x="365" y="103" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="var(--teal)">M</text>' +
-    '</svg>',
-  linefollower: '<svg viewBox="0 0 400 200" fill="none">' +
-    '<rect x="40" y="90" width="70" height="35" rx="6" fill="var(--coral-tint)" stroke="var(--coral)" stroke-width="2"/>' +
-    '<text x="75" y="112" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--coral)">IR Array</text>' +
-    '<line x1="110" y1="107" x2="150" y2="107" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="150" y="90" width="70" height="35" rx="6" fill="var(--violet-tint)" stroke="var(--violet)" stroke-width="2"/>' +
-    '<text x="185" y="112" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--violet-deep)">PID Loop</text>' +
-    '<line x1="220" y1="107" x2="260" y2="107" stroke="var(--ink-faint)" stroke-width="2"/>' +
-    '<rect x="260" y="90" width="80" height="35" rx="6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2"/>' +
-    '<text x="300" y="112" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--ink)">ItsyBitsy M0</text>' +
-    '</svg>'
+  research: {
+    role: "Research Assistant",
+    org: "Queen's MEMS Lab (Micro-Electromechanical Systems)",
+    dates: "Starting January 2027",
+    focus: "Computer vision for robotic-arm needle localization",
+    bullets: [
+      "Developing a computer vision algorithm to localize the needle tip on a robotic arm's end-effector to within ±0.5 mm of the injection site, enabling precise automated injection targeting."
+    ]
+  },
+
+  // link: null → falls back to your GitHub profile above
+  projects: [
+    {
+      name: "Watney – Mars Sample-Retrieval Rover",
+      dates: "Jan – Apr 2026",
+      desc: "Autonomous rover fusing LiDAR, wheel encoders and an IMU, with C++ ROS nodes on a Raspberry Pi validated in Gazebo and RViz before hardware testing.",
+      tags: ["ROS", "C++", "LiDAR", "Raspberry Pi", "Arduino"],
+      link: null
+    },
+    {
+      name: "TinyNav – Autonomous Navigation Robot",
+      dates: "QMIND · 2025 – 2026",
+      desc: "ML-driven navigation robot optimized for inference under tight hardware limits; I soldered and wired the ESP32, camera and power circuitry.",
+      tags: ["ESP32", "Embedded ML", "Soldering"],
+      link: null
+    },
+    {
+      name: "Line-Following Payload Robot",
+      dates: "Feb – Apr 2025",
+      desc: "ItsyBitsy M0 robot that follows a track and picks up and drops off payloads; closed-loop PID beat open-loop for consistent placement.",
+      tags: ["PID control", "Microcontrollers"],
+      link: null
+    }
+  ],
+
+  // Each group becomes one gauge on the dashboard (needle = number of skills listed).
+  skills: [
+    { group: "HV & Electrical",      items: ["HV safety SOPs", "Battery systems", "Power distribution", "CAN bus", "Soldering & wiring"] },
+    { group: "Controls & Modelling", items: ["MATLAB", "Simulink", "PID control", "Julia"] },
+    { group: "Code",                 items: ["C/C++", "Python", "TensorFlow", "PyTorch", "Pandas", "Java", "ROS", "Linux", "GitHub"] },
+    { group: "CAD & Hardware",       items: ["SolidWorks", "Fusion", "Arduino", "ESP32", "Raspberry Pi", "MS Office"] }
+  ]
 };
 
-const projects = [
-  {
-    id:'gokart', clickable:true, num:'01',
-    title:'Electric Go-Kart — Relectric', org:"Queen's Relectric", year:'2025 — Present',
-    cardDesc:"Leading the electrical architecture of an electric go-kart: a CAN-enabled PDU, regenerative braking control, and a custom battery system.",
-    cardFlow:['Battery','PDU','Inverter','Motor'],
-    chips:['CAN Bus','PDU Design','Regen Braking','Battery Systems'],
-    problem:"The kart's stock wiring had no central protection, no shared communication bus, and no way to recover energy under braking. The brief: design an architecture that's safe to work on, easy to diagnose, and gets range back.",
-    system:{steps:['72V Battery Pack','Smart PDU','Motor Inverter','Drive Motor'], branch:{afterIndex:1,label:'Auxiliary Loads'}},
-    contribution:['CAN-enabled PDU design','Regenerative braking control logic','Custom battery pack &amp; BMS integration','Wiring harness &amp; protection systems','Leading a team of 10+ engineers'],
-    challengeTitle:'Regen braking meant current could flow backward.',
-    challengeText:"Once the inverter could push current back into the pack under braking, a fault anywhere downstream stopped being just an inconvenience — it became a fire risk. Every relay, fuse, and isolation point in the PDU had to account for current flowing in both directions, not just out from the battery.",
-    level1:'Redesigned the electrical architecture of an electric go-kart, including a CAN-enabled PDU, regenerative braking control, and a custom battery system.',
-    tabs:[
-      {label:'Battery', title:'Battery pack', body:"Custom 72V pack built from series/parallel cell groups, sized for the kart's target range and peak current draw. Integrated with a battery management system to track cell voltages, temperature, and state of charge, and to disconnect the pack if any cell drifts out of a safe range."},
-      {label:'CAN', title:'CAN bus', body:"A CAN bus ties the PDU, motor controller, and dash together on a shared network instead of a rat's nest of point-to-point wiring. Each node broadcasts state (current draw, fault flags, battery status) so any part of the system can react to what the others are doing."},
-      {label:'PDU', title:'Power distribution unit', body:"A smart PDU replaces the stock fuse box with software-controlled relays and current sensing per channel. It can shut down a single faulted circuit instead of the whole vehicle, and logs fault data over CAN for diagnosis after the fact."},
-      {label:'Regen', title:'Regenerative braking', body:"On braking, the motor controller runs the motor as a generator and the inverter routes that current back to the pack. Control logic manages how much regen current is allowed based on pack state of charge and temperature, so the pack is never over-charged."},
-      {label:'Safety', title:'Safety systems', body:"Isolation monitoring watches for any leakage between the high-voltage system and chassis ground. A hardware e-stop and interlock loop can drop the main contactor independently of software, and every protection path is designed to fail to the safe (open) state."}
-    ],
-    results:[{v:'10+',l:'Engineers led'},{v:'3',l:'Subsystems: PDU, BMS, regen'},{v:'2025–26',l:'Active build cycle'}],
-    learned:"Electrical systems on a vehicle don't fail in isolation — a decision in the battery pack shows up as a constraint in the PDU, which shows up as a constraint in how aggressive the regen braking can be. Leading the team taught me as much about sequencing decisions and communicating trade-offs as it did about circuit design.",
-    buildTimeline:[{d:'Aug 2025',l:'Architecture design'},{d:'Nov 2025',l:'PDU prototype'},{d:'Jan 2026',l:'Battery pack assembly'},{d:'Mar 2026',l:'Regen bench test'},{d:'Ongoing',l:'Full vehicle integration'}]
-  },
-  {
-    id:'rover', clickable:true, num:'02',
-    title:'Mars Rover — Watney', org:'Personal / Team Project', year:'2025',
-    cardDesc:'A Mars sample-retrieval rover with a 5-DOF robotic arm, LiDAR, IMU, and wheel encoders, validated in simulation before deployment.',
-    cardFlow:['Sensors','ROS Stack','Pi + Arduino','Arm + Wheels'],
-    chips:['ROS','Raspberry Pi','Arduino','LiDAR','Gazebo'],
-    problem:'Retrieving a sample from unpredictable terrain means a rover has to sense its surroundings, plan a path, and manipulate an object — all on embedded hardware that has to fit inside a chassis and run in real time.',
-    system:{steps:['Camera + LiDAR + IMU + Encoders','Sensor Fusion (ROS)','Path Planning','Raspberry Pi + Arduino','Wheels + 5-DOF Arm']},
-    contribution:['5-DOF robotic arm mechanical design','Sensor integration: LiDAR, IMU, wheel encoders','ROS navigation stack, validated in Gazebo/RViz','Embedded motor control firmware (Arduino)','Raspberry Pi + embedded Linux system integration'],
-    challengeTitle:'Two demanding jobs, one small computer.',
-    challengeText:"The arm's inverse kinematics and the navigation stack both wanted the same limited CPU cycles on the onboard compute. Splitting work between the Raspberry Pi (planning, perception) and Arduino (low-level motor control) meant designing a communication protocol reliable enough that neither system stalled waiting on the other.",
-    level1:'Designed a Mars sample-retrieval rover with a 5-DOF robotic arm and a full autonomy stack, validated in simulation before deployment to real hardware.',
-    tabs:[
-      {label:'Arm', title:'5-DOF robotic arm', body:'Designed and modeled a 5 degree-of-freedom arm for sample pickup, including inverse kinematics for reaching a target pose and a gripper mechanism sized for the sample geometry.'},
-      {label:'Perception', title:'Sensor fusion', body:"Combined LiDAR point clouds, IMU orientation data, and wheel encoder odometry to build a picture of the rover's position and surroundings, feeding it into the ROS navigation stack."},
-      {label:'Navigation', title:'ROS navigation stack', body:"Path planning and obstacle avoidance run on ROS, first validated entirely in Gazebo simulation with RViz for visualization before any code touched the physical rover."},
-      {label:'Compute', title:'Raspberry Pi + Arduino split', body:'The Raspberry Pi runs Linux, ROS, and planning; the Arduino handles tight-loop motor control. A lightweight serial protocol between them keeps motor commands responsive even when the Pi is busy with perception.'}
-    ],
-    results:[{v:'5',l:'Degrees of freedom (arm)'},{v:'3',l:'Sensor modalities fused'},{v:'Sim &#8594; HW',l:'Validated in Gazebo first'}],
-    learned:"Simulation is only useful if you're honest about where it diverges from reality — friction, sensor noise, and timing jitter all showed up on hardware in ways Gazebo didn't fully capture. It changed how I think about the gap between \"it works in sim\" and \"it works.\"",
-    buildTimeline:[{d:'Concept',l:'Arm CAD &amp; kinematics'},{d:'Bring-up',l:'Sensor integration'},{d:'Sim',l:'ROS nav stack in Gazebo'},{d:'Integration',l:'Hardware assembly'},{d:'Field test',l:'Full system validation'}]
-  },
-  {
-    id:'tinynav', clickable:true, num:'03',
-    title:'TinyNav', org:'QMIND', year:'2025 — 2026',
-    cardDesc:'TinyML autonomous navigation on an ESP32 — running a live neural network on a microcontroller with almost no memory to spare.',
-    cardFlow:['Camera','Neural Net','ESP32','Motors'],
-    chips:['C++','ESP32','TFLite Micro','Embedded AI','CAD'],
-    problem:'How do you run a neural network on hardware with extremely limited memory? A typical ESP32 has kilobytes of RAM, not the gigabytes most models are designed for.',
-    system:{steps:['Camera','Data Processing','Neural Network','ESP32','Motor Control']},
-    contribution:['Model quantization','Model integration (TFLite Micro)','Embedded deployment','CAD for the chassis','Electrical integration'],
-    challengeTitle:'Memory was the primary constraint.',
-    challengeText:"The ESP32's RAM and flash are small enough that a standard convolutional model simply doesn't fit. Getting a working model on-device meant aggressive int8 quantization, trimming the architecture down to only the layers the task needed, and profiling every intermediate buffer to squeeze the model into the space available — without losing the accuracy needed to stay on the track.",
-    level1:'Built a TinyML pipeline that runs a live neural network on an ESP32 microcontroller for autonomous track navigation.',
-    tabs:[
-      {label:'Quantization', title:'Quantization', body:'Converted the trained model to int8 precision using post-training quantization, calibrated against a representative dataset so accuracy loss stayed within an acceptable range for a low-power microcontroller.'},
-      {label:'Model', title:'Model integration', body:'Trimmed the network architecture to the minimum depth needed for the task and converted it to TensorFlow Lite for Microcontrollers, which runs directly on the ESP32 with no operating system underneath it.'},
-      {label:'Firmware', title:'Embedded deployment', body:"Wrote the C++ inference loop that pulls a frame from the camera, runs it through the model, and converts the output into motor commands — all inside the ESP32's tight timing budget."},
-      {label:'Hardware', title:'CAD &amp; electrical integration', body:'Designed the chassis in CAD to mount the camera, ESP32, and motor driver, and wired the electrical system connecting the camera module, microcontroller, and motors.'}
-    ],
-    results:[{v:'99.9978%',l:'RAM reduction'},{v:'99.9938%',l:'Flash reduction'},{v:'20 FPS',l:'Target inference rate'}],
-    learned:"Quantization isn't free — every percentage point of memory saved is a trade against accuracy, and the only way to find the right point on that curve is to measure it, not guess. I also learned to respect how much real-world lighting variation can throw off a model that looked solid in testing.",
-    buildTimeline:[{d:'Sep 2025',l:'Dataset collection'},{d:'Oct 2025',l:'Model architecture design'},{d:'Dec 2025',l:'Quantization &amp; optimization'},{d:'Feb 2026',l:'ESP32 firmware integration'},{d:'Mar 2026',l:'Track testing'}]
-  },
-  {
-    id:'linefollower', clickable:true, num:'04',
-    title:'Line Following Robot', org:'Coursework', year:'2025',
-    cardDesc:'A mobile robot on an ItsyBitsy M0 that follows a track and picks up / drops off payloads, comparing open-loop and closed-loop control.',
-    cardFlow:['IR Sensors','PID Loop','ItsyBitsy M0','Motors'],
-    chips:['C','Arduino','ItsyBitsy M0','Closed Loop'],
-    problem:'How do you get a small robot to follow a line and complete pick-and-drop tasks reliably, using nothing but a low-power microcontroller and an array of IR sensors?',
-    system:{steps:['IR Sensor Array','Control Algorithm (PID)','ItsyBitsy M0','Motor Drivers','Wheels + Gripper']},
-    contribution:['Control algorithm design (open vs. closed loop)','Firmware in C for the ItsyBitsy M0','Mechanical gripper / payload mechanism','Sensor calibration and tuning'],
-    challengeTitle:"Open loop worked, until it didn't.",
-    challengeText:'Open-loop control followed the line fine under ideal conditions, but drifted as soon as the track had real-world variance — slightly worn tape, uneven lighting, small mechanical asymmetries. Moving to closed-loop PID control fixed the drift, but tuning it took care: too aggressive and the robot overshot every turn, too soft and it lagged behind the line.',
-    level1:'Programmed a mobile robot to follow a track and complete pick-and-drop tasks, comparing open-loop and closed-loop control strategies.',
-    tabs:[
-      {label:'Sensors', title:'IR sensor array', body:'An array of IR reflectance sensors reads the line position underneath the robot. Calibration against the actual track surface was necessary to set reliable on/off thresholds for the tape versus background.'},
-      {label:'Control', title:'Open loop vs. closed loop', body:'Built and benchmarked both an open-loop controller (fixed motor commands based on sensor state) and a closed-loop PID controller (continuous correction based on error from center). Closed loop won on stability but needed careful gain tuning.'},
-      {label:'Mechanical', title:'Chassis &amp; gripper', body:'Designed the chassis and a simple servo-actuated gripper mechanism so the robot could pick up a payload at one point on the track and release it at another.'},
-      {label:'Firmware', title:'ItsyBitsy M0 firmware', body:'Wrote the control loop in C for the ItsyBitsy M0, structured so the sensor read, PID calculation, and motor output could each be tuned independently during testing.'}
-    ],
-    results:[{v:'2',l:'Control strategies benchmarked'},{v:'PID',l:'Closed-loop tracking'},{v:'&#10003;',l:'Reliable pick-and-drop'}],
-    learned:"This project made control theory tangible — the difference between an open-loop and closed-loop controller isn't abstract when you can watch one drift off the line and the other correct itself in real time. It also taught me how much of \"good control\" comes down to careful sensor calibration before any code runs.",
-    buildTimeline:[{d:'Week 1',l:'Chassis build'},{d:'Week 2',l:'IR sensor calibration'},{d:'Week 3',l:'Open-loop implementation'},{d:'Week 4',l:'Closed-loop PID tuning'},{d:'Week 5',l:'Payload mechanism + demo'}]
-  },
-  {
-    id:'traffic', clickable:false, num:'05',
-    title:'Traffic Data Management System', org:'Coursework', year:'2025',
-    cardDesc:'A data-structures-based traffic optimization simulator using graphs, finite-state machines, and priority queues to model real intersections.',
-    cardFlow:['Intersection Data','Graph Model','FSM + Queues'],
-    chips:['Python','Graphs','FSM','Priority Queues']
-  },
-  {
-    id:'bentonite', clickable:false, num:'06',
-    title:'Bentonite Servo Dispenser', org:'Coursework', year:'2024',
-    cardDesc:'A precision rotary-disk dispensing mechanism controlled by a micro servo, targeting ±0.05g accuracy on an ~0.8g output per cycle.',
-    cardFlow:['Servo','Rotary Disk','±0.05g Output'],
-    chips:['Servo Control','Mechanism Design']
-  },
-  {
-    id:'portfolio', clickable:false, num:'07',
-    title:'This Portfolio', org:'Personal', year:'2026',
-    cardDesc:'Designed and built this site from scratch as a case-study-driven portfolio, with layered technical detail on each flagship project.',
-    cardFlow:['Content','Layout','Interaction'],
-    chips:['HTML','CSS','JavaScript']
-  }
-];
+/* =====================================================================
+   2. WORLD CONFIG  (all distances in game pixels)
+   ===================================================================== */
+const LH = 225;                 // logical screen height in game pixels
+const GROUND_Y = 166;           // top edge of the track
+const WHEEL_Y = 201;            // where the tyres touch the asphalt
+const KART_W = 32, KART_H = 22, KART_FRAMES = 4;
+const START_X = 200, KART_MIN = 172;
+const SIGN_GAP = 520;
+const FINISH_X = START_X + SIGN_GAP * 6.2;          // ≈ 3424
+const DOCK_X = FINISH_X + 18;                       // where the kart parks to charge
+const STATION_X = FINISH_X + 38;                    // charging station (left edge)
+const TRACK_LEN = FINISH_X + 110;
+const PHYS = { accel: 230, boostAccel: 380, brake: 520, friction: 2.4, maxV: 150, boostV: 240 };
+const KMH_AT_MAX = 62;          // speedometer scale
 
-const grid = document.getElementById('projectsGrid');
-projects.forEach(function(p){
-  const card = document.createElement('div');
-  card.className = 'pcard' + (p.clickable ? ' clickable' : '');
-  card.innerHTML =
-    '<div class="pcard-top"><div><div class="pcard-title">' + p.title + '</div>' +
-    '<div class="pcard-org">' + p.org + ' · ' + p.year + '</div></div>' +
-    (p.clickable ? '<span class="pcard-open">Open case study &#8594;</span>' : '') + '</div>' +
-    '<p class="pcard-desc">' + p.cardDesc + '</p>' +
-    '<div class="pcard-diagram">' + miniFlowHTML(p.cardFlow) + '</div>' +
-    '<div class="pcard-chips">' + p.chips.map(function(c){ return '<span class="pchip">' + c + '</span>'; }).join('') + '</div>';
-  if (p.clickable) card.addEventListener('click', function(){ openCase(p.id); });
-  grid.appendChild(card);
-});
+const PAL = {
+  outline:'#0b0f1e', blue:'#1e90ff', cyan:'#5ef2ff', green:'#39ff6a',
+  gold:'#fabd0f', red:'#d4243f', qblue:'#2c5fb8', white:'#f4f6ff'
+};
 
-const overlay = document.getElementById('overlay');
-const caseInner = document.getElementById('caseInner');
+/* =====================================================================
+   3. SMALL HELPERS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeCanvas(w, h){ const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = h;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return [c, g]; }
+const linkAttrs = 'target="_blank" rel="noopener noreferrer"';
 
-function openCase(id){
-  const p = projects.find(function(x){ return x.id === id; });
-  if (!p) return;
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let RM = reduceMQ.matches;
+const IS_TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches || 'ontouchstart' in window && innerWidth < 900;
 
-  let html = '';
-  html += '<div class="case-eyebrow">' + p.org + ' · ' + p.year + '</div>';
-  html += '<h1 class="case-title">' + p.title + '</h1>';
-  html += '<p class="case-sub">' + p.cardDesc + '</p>';
-  html += '<div class="case-hero">' + (heroIllustrations[p.id] || '') + '</div>';
-  html += '<div class="case-media-note">// Swap this illustration for a real project photo or video here</div>';
+/* =====================================================================
+   4. BILLBOARDS  (built from CONTENT)
+   ===================================================================== */
+const bulbs = n => '<div class="bulbs" aria-hidden="true">' + '<i></i>'.repeat(n) + '</div>';
+const legs = '<div class="legs" aria-hidden="true"><i></i><i></i></div>';
 
-  html += '<div class="case-sec"><div class="case-sec-num">01 / The problem</div><h3 class="case-sec-title">' + p.problem + '</h3></div>';
+function signHTML(){
+  const C = CONTENT, E = C.education, R = C.research;
+  const [lead, ...others] = C.experience;
+  const out = [];
 
-  html += '<div class="case-sec"><div class="case-sec-num">02 / System</div><h3 class="case-sec-title">How it fits together</h3>' + flowHTML(p.system.steps, p.system.branch) + '</div>';
+  out.push({ x: START_X, cls: 'start', html: `
+    ${bulbs(14)}<p class="tag">01 · START LINE</p>
+    <h2>${esc(C.greeting)}</h2>
+    <p>${esc(C.intro)}</p>
+    <p class="meta">Use <span class="kbd">←</span><span class="kbd">→</span> or the on-screen buttons to drive.
+      Hold <span class="kbd">SHIFT</span> to boost (on touch: hold an arrow and swipe up).</p>` });
 
-  html += '<div class="case-sec"><div class="case-sec-num">03 / My contribution</div><h3 class="case-sec-title">What I owned</h3><ul>' + p.contribution.map(function(c){ return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+  out.push({ x: START_X + SIGN_GAP, cls: 'edu', html: `
+    ${bulbs(14)}<p class="tag">02 · EDUCATION</p>
+    <h2>${esc(E.school)}</h2>
+    <p><strong>${esc(E.degree)}</strong></p>
+    <p class="meta">${esc(E.location)} · ${esc(E.years)}</p>
+    <h3>RELEVANT COURSEWORK</h3>
+    <ul class="chips">${E.courses.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+    ${E.awards.length ? `<h3>AWARDS</h3><ul>${E.awards.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}` });
 
-  html += '<div class="case-sec"><div class="case-sec-num">04 / Engineering deep dive</div><h3 class="case-sec-title">' + p.challengeTitle + '</h3><p style="margin-bottom:1.4rem;">' + p.challengeText + '</p>';
-  html += '<div class="deepdive">';
-  html += '<div class="dd-level"><div class="dd-level-label"><span class="who">Level 1 · Recruiter</span></div>';
-  html += '<p class="dd-level1-text">' + p.level1 + '</p>';
-  html += '<button class="dd-expand-btn" id="ddExpand1">Show the system</button></div>';
-  html += '<div class="dd-body" id="ddBody1">';
-  html += '<div class="dd-level-label" style="margin-bottom:0.8rem;"><span class="who">Level 2 · Engineer</span></div>';
-  html += flowHTML(p.system.steps, p.system.branch);
-  html += '<button class="dd-expand-btn" id="ddExpand2" style="margin-top:1.4rem;">Explore technical details</button>';
-  html += '<div class="dd-body" id="ddBody2">';
-  html += '<div class="dd-level-label" style="margin-bottom:0.8rem;"><span class="who">Level 3 · Technical details</span></div>';
-  html += '<div class="dd-tabs">' + p.tabs.map(function(t,i){ return '<button class="dd-tab' + (i===0?' active':'') + '" data-tab="' + i + '">' + t.label + '</button>'; }).join('') + '</div>';
-  html += p.tabs.map(function(t,i){ return '<div class="dd-tab-panel' + (i===0?' active':'') + '" data-panel="' + i + '"><h4>' + t.title + '</h4><p>' + t.body + '</p></div>'; }).join('');
-  html += '</div></div></div></div>';
+  out.push({ x: START_X + SIGN_GAP * 2, cls: 'exp', html: `
+    <div class="garage-roof" aria-hidden="true"></div>
+    <span class="pit-num" aria-hidden="true">PIT 03</span><p class="tag">03 · EXPERIENCE</p>
+    <h2>${esc(lead.role)}</h2>
+    <p><strong>${esc(lead.org)}</strong></p>
+    <p class="meta">${esc(lead.dates)} · ${esc(lead.location)}</p>
+    ${lead.summary ? `<p>${esc(lead.summary)}</p>` : ''}
+    <ul>${lead.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+    ${others.length ? '<h3>ALSO IN THE PIT LANE</h3>' : ''}
+    ${others.map(o => `<div class="role compact"><p><strong>${esc(o.role)}</strong>, ${esc(o.org)}</p>
+      <p class="meta">${esc(o.dates)} · ${esc(o.location)}</p>
+      <ul>${o.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}` });
 
-  html += '<div class="case-sec"><div class="case-sec-num">05 / Result</div><h3 class="case-sec-title">Where it landed</h3><div class="case-results">' + p.results.map(function(r){ return '<div class="result-card"><span class="rv">' + r.v + '</span><span class="rl">' + r.l + '</span></div>'; }).join('') + '</div></div>';
+  out.push({ x: START_X + SIGN_GAP * 3, cls: 'res', html: `
+    ${bulbs(14)}<p class="tag">04 · RESEARCH</p>
+    <h2>${esc(R.role)}</h2>
+    <p><strong>${esc(R.org)}</strong></p>
+    <p class="meta">${esc(R.dates)}</p>
+    <p>${esc(R.focus)}.</p>
+    <ul>${R.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` });
 
-  html += '<div class="case-sec"><div class="case-sec-num">06 / What I learned</div><p>' + p.learned + '</p></div>';
+  out.push({ x: START_X + SIGN_GAP * 4, cls: 'proj', html: `
+    ${bulbs(16)}<p class="tag">05 · PROJECTS</p>
+    <h2>Build Log</h2>
+    ${C.projects.map(p => `<div class="proj">
+      <h3>${esc(p.name)}</h3><p class="meta">${esc(p.dates)}</p>
+      <p>${esc(p.desc)}</p>
+      <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <a href="${esc(p.link || C.links.github)}" ${linkAttrs}>View project ↗</a></div>`).join('')}` });
 
-  html += '<div class="case-sec" style="margin-bottom:0;"><div class="case-sec-num">Build timeline</div><div class="build-tl">' + p.buildTimeline.map(function(b){ return '<div class="bt-item"><div class="bt-date">' + b.d + '</div><div class="bt-label">' + b.l + '</div></div>'; }).join('') + '</div></div>';
+  out.push({ x: START_X + SIGN_GAP * 5, cls: 'skills', html: `
+    ${bulbs(18)}<p class="tag">06 · SKILLS · INSTRUMENT CLUSTER</p>
+    <div class="cluster">${C.skills.map(s => gaugeHTML(s)).join('')}</div>` });
 
-  caseInner.innerHTML = html;
-
-  document.getElementById('ddExpand1').addEventListener('click', function(e){
-    document.getElementById('ddBody1').classList.add('open');
-    e.target.style.display = 'none';
-  });
-  document.getElementById('ddExpand2').addEventListener('click', function(e){
-    document.getElementById('ddBody2').classList.add('open');
-    e.target.style.display = 'none';
-  });
-  caseInner.querySelectorAll('.dd-tab').forEach(function(tab){
-    tab.addEventListener('click', function(){
-      const i = tab.dataset.tab;
-      caseInner.querySelectorAll('.dd-tab').forEach(function(t){ t.classList.remove('active'); });
-      caseInner.querySelectorAll('.dd-tab-panel').forEach(function(pn){ pn.classList.remove('active'); });
-      tab.classList.add('active');
-      caseInner.querySelector('.dd-tab-panel[data-panel="' + i + '"]').classList.add('active');
-    });
-  });
-
-  document.getElementById('overlayCounter').textContent = p.num + ' / 04';
-  overlay.classList.add('open');
-  overlay.scrollTop = 0;
-  document.body.style.overflow = 'hidden';
+  out.push({ x: FINISH_X - 8, cls: 'finish', html: `
+    <div class="checker" aria-hidden="true"></div><p class="tag">07 · FINISH LINE</p>
+    <h2>Charge Station</h2>
+    <p>Pull in to charge up and get my contact details.</p>` });
+  return out;
 }
 
-document.getElementById('closeBtn').addEventListener('click', function(){
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
+/* A small SVG speedometer; the needle angle shows how many skills are in the group */
+function gaugeHTML(s){
+  const n = s.items.length, angle = -120 + Math.min(n / 10, 1) * 240;
+  let ticks = '';
+  for (let i = 0; i <= 10; i++){
+    const a = (-120 + i * 24) * Math.PI / 180;
+    const x1 = 32 + Math.sin(a) * 22, y1 = 34 - Math.cos(a) * 22, x2 = 32 + Math.sin(a) * 27, y2 = 34 - Math.cos(a) * 27;
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i >= 9 ? PAL.red : '#8a93b0'}" stroke-width="2"/>`;
+  }
+  return `<div class="gauge" style="--a:${angle}deg">
+    <svg viewBox="0 0 64 40" shape-rendering="crispEdges" aria-hidden="true">
+      ${ticks}
+      <g class="needle"><rect x="31" y="11" width="2" height="23" fill="${PAL.gold}"/></g>
+      <rect x="29" y="32" width="6" height="5" fill="#cfd6f5"/>
+    </svg>
+    <div class="g-label">${esc(s.group)} · ${n}</div>
+    <ul class="chips">${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
+}
+
+const signs = signHTML().map(s => {
+  const el = document.createElement('article');
+  el.className = 'sign sign--' + s.cls;
+  el.style.setProperty('--x', s.x);
+  el.dataset.x = s.x;
+  el.innerHTML = `<div class="panel">${s.html}</div>${legs}`;
+  $('#signs').appendChild(el);
+  return { el, x: s.x, lit: false };
 });
+
+/* =====================================================================
+   5. PLAIN RESUME + CONTACT PANEL  (also built from CONTENT)
+   ===================================================================== */
+function renderResume(){
+  const C = CONTENT, L = C.links;
+  $('#resumeBody').innerHTML = `
+    <h1>${esc(C.name)}</h1>
+    <p class="sub">${esc(C.intro)}</p>
+    <p class="sub"><a href="mailto:${esc(L.email)}">${esc(L.email)}</a> ·
+      <a href="${esc(L.linkedin)}" ${linkAttrs}>LinkedIn</a> ·
+      <a href="${esc(L.github)}" ${linkAttrs}>GitHub</a> ·
+      <a href="${esc(L.resume)}" download>Resume (PDF)</a></p>
+
+    <h2>Education</h2>
+    <h3>${esc(C.education.school)} — ${esc(C.education.degree)}</h3>
+    <p class="sub">${esc(C.education.location)} · ${esc(C.education.years)}</p>
+    <p>Coursework: ${C.education.courses.map(esc).join(', ')}</p>
+    ${C.education.awards.length ? `<p>Awards: ${C.education.awards.map(esc).join(', ')}</p>` : ''}
+
+    <h2>Experience</h2>
+    ${C.experience.map(e => `<h3>${esc(e.role)}, ${esc(e.org)}</h3>
+      <p class="sub">${esc(e.dates)} · ${esc(e.location)}</p>
+      <ul>${e.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`).join('')}
+
+    <h2>Research</h2>
+    <h3>${esc(C.research.role)}, ${esc(C.research.org)}</h3>
+    <p class="sub">${esc(C.research.dates)} · ${esc(C.research.focus)}</p>
+    <ul>${C.research.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+
+    <h2>Projects</h2>
+    ${C.projects.map(p => `<h3>${esc(p.name)}</h3><p class="sub">${esc(p.dates)} · ${p.tags.map(esc).join(', ')}</p>
+      <p>${esc(p.desc)} <a href="${esc(p.link || L.github)}" ${linkAttrs}>Link</a></p>`).join('')}
+
+    <h2>Skills</h2>
+    <ul>${C.skills.map(s => `<li><strong>${esc(s.group)}:</strong> ${s.items.map(esc).join(', ')}</li>`).join('')}</ul>
+
+    <a class="back" href="#game">↑ Back to the track</a>`;
+
+  $('#contactBody').innerHTML = `
+    <div class="checker" aria-hidden="true" style="margin:-18px -18px 14px"></div>
+    <h2 id="contactTitle">CHARGE COMPLETE!</h2>
+    <p>Thanks for driving through. Let's talk about EVs, robotics or a co-op role.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:${esc(L.email)}"><b>EMAIL</b>${esc(L.email)}</a></li>
+      <li><a href="${esc(L.linkedin)}" ${linkAttrs}><b>LINKEDIN</b>${esc(L.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a></li>
+      <li><a href="${esc(L.github)}" ${linkAttrs}><b>GITHUB</b>${esc(L.github.replace(/^https?:\/\//, ''))}</a></li>
+      <li><a href="${esc(L.resume)}" download><b>RESUME</b>Download PDF</a></li>
+    </ul>
+    <div class="actions">
+      <button class="btn" id="again" type="button">↺ DRIVE AGAIN</button>
+      <button class="btn ghost" id="stay" type="button">KEEP EXPLORING</button>
+    </div>`;
+}
+renderResume();
+
+/* =====================================================================
+   6. KART SPRITE  (original pixel art, drawn into a 4-frame strip)
+      frames 0-2: driving (wheel spokes rotate), frame 3: idle
+   ===================================================================== */
+const KART_PAL = { K:'#0b0f1e', W:'#f4f6ff', w:'#aab3cf', V:'#5ef2ff', R:'#d4243f', G:'#fabd0f', g:'#b98500',
+  B:'#1e90ff', b:'#0f4fa8', N:'#39ff6a', D:'#2a2f45', S:'#8a93b0' };
+const KART_BODY = [
+  "............KKKKK...............",
+  "..........KKWWWWWK..............",
+  ".........KWWWWWWWWK.............",
+  ".........KRRRRRRVVVK............",
+  ".........KWWWWWVVVVK............",
+  ".........KwWWWWWWWK.............",
+  "..........KwwwwwKK..............",
+  "........KK.KGGGGK...............",
+  "........KbKGGGGGGKK.............",
+  "........KbKGGGGGGGGKS...........",
+  "........KbKgGGGGKKKSS...........",
+  ".KKK....KbKggGGGGGGKS..KKKKK....",
+  "KBBBK..KBBBBBBBBBBBBBBBBNNNNNK..",
+  "KbNbKKKBDDDDNNDDDDDDBBBBBNNNNNNK",
+  "KBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBK",
+  ".KKbbbbbbbbbbbbbbbbbbbbbbbbbbKK.",
+];
+
+function drawWheel(g, ox, cx, cy, rot){
+  for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++){
+    const d = Math.hypot(dx, dy); if (d > 4.6) continue;
+    const ang = Math.atan2(dy, dx) - rot;
+    let col;
+    if (d > 3.4){                                         // tyre with rotating tread notches
+      col = (Math.cos(ang * 6) > .75) ? '#3a3f58' : '#151827';
+    } else if (d > 1.3){                                  // rim with 4 spokes
+      col = (Math.abs(Math.sin(ang * 2)) < .38) ? '#5a6280' : '#c3cbe6';
+    } else col = PAL.cyan;                                // glowing hub
+    g.fillStyle = col; g.fillRect(ox + cx + dx, cy + dy, 1, 1);
+  }
+}
+
+function buildKartSprite(){
+  const [c, g] = makeCanvas(KART_W * KART_FRAMES, KART_H);
+  for (let f = 0; f < KART_FRAMES; f++){
+    const ox = f * KART_W, idle = f === 3;
+    KART_BODY.forEach((row, y) => {
+      for (let x = 0; x < KART_W; x++){
+        let ch = row[x] || '.'; if (ch === '.') continue;
+        if (idle && ch === 'N' && y === 13 && x < 16) ch = 'D';   // battery LED dims when idle
+        g.fillStyle = KART_PAL[ch]; g.fillRect(ox + x, y, 1, 1);
+      }
+    });
+    const rot = idle ? 0 : f * (Math.PI / 6);             // 30° per frame
+    drawWheel(g, ox, 7, 17, rot);
+    drawWheel(g, ox, 25, 17, rot + .4);
+  }
+  return c.toDataURL();
+}
+
+/* =====================================================================
+   7. BACKGROUND LAYERS  (pre-rendered once per resize, seeded = stable)
+   ===================================================================== */
+const PARALLAX = { far: .15, mid: .5 };
+
+function genSky(w){
+  const [c, g] = makeCanvas(w, LH), r = rng(11);
+  const grd = g.createLinearGradient(0, 0, 0, 140);
+  grd.addColorStop(0, '#04061a'); grd.addColorStop(.7, '#0c1840'); grd.addColorStop(1, '#1d2160');
+  g.fillStyle = grd; g.fillRect(0, 0, w, LH);
+  // dithered city glow band near the horizon
+  for (let y = 108; y < 134; y++) for (let x = 0; x < w; x++)
+    if (((x + y) & 1) === 0 && r() < (y - 108) / 40) { g.fillStyle = '#2b2470'; g.fillRect(x, y, 1, 1); }
+  // stars
+  for (let i = 0; i < w * 0.5; i++){
+    const x = Math.floor(r() * w), y = Math.floor(r() * 105);
+    g.fillStyle = r() < .15 ? '#fff3b0' : r() < .5 ? '#8fa0d8' : '#cfd8ff'; g.fillRect(x, y, 1, 1);
+  }
+  // pixel moon
+  const mx = Math.max(14, Math.floor(w * .14)), my = 40;
+  for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++){
+    const d = Math.hypot(dx, dy); if (d > 7.8) continue;
+    g.fillStyle = d > 6.6 ? '#c9c3a0' : '#f3ecc8'; g.fillRect(mx + dx, my + dy, 1, 1);
+  }
+  g.fillStyle = '#d8d0a8'; g.fillRect(mx - 3, my - 2, 2, 2); g.fillRect(mx + 2, my + 3, 3, 2); g.fillRect(mx + 1, my - 4, 1, 1);
+  return c;
+}
+
+/* Far layer: an original pixel take on the Toronto skyline across Lake Ontario,
+   with a giant steel coaster (inspired by Leviathan at Canada's Wonderland)
+   placed so it towers beside the intro billboard at the start. */
+function genFar(w){
+  const [c, g] = makeCanvas(w, LH), r = rng(42), BASE = 134;
+  const pf = RM ? 0 : PARALLAX.far;
+  const px = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
+
+  // Where things go (in far-layer pixels)
+  const cam0 = clamp(START_X - viewW / 2, 0, TRACK_LEN - viewW);           // camera at the start line
+  const signHalf = Math.min(460, viewW * S * .9) / 2 / S;                   // half-width of the intro billboard
+  const COASTER_W = 112;
+  const coasterX = Math.round(cam0 * pf + Math.min(viewW / 2 + signHalf + 4, viewW - 70));
+  const cnX = Math.round(w * .55), rogersX = cnX - 46;
+  const lowZone = x => x > coasterX - 6 && x < coasterX + COASTER_W + 6;   // keep buildings short around the coaster
+
+  // --- the coaster, drawn first so the city sits in front of its base ---
+  const PATH = [[0,4],[44,104],[47,106],[50,104],[58,4],[64,4],[80,62],[84,64],[88,62],[98,10],[104,8],[112,26]];
+  const trackH = x => { for (let i = 1; i < PATH.length; i++){ const [x0,h0] = PATH[i-1], [x1,h1] = PATH[i];
+      if (x <= x1) return lerp(h0, h1, (x - x0) / (x1 - x0)); } return PATH[PATH.length-1][1]; };
+  for (let x = 2; x < COASTER_W; x += 4){                                  // lattice supports
+    const top = BASE - Math.round(trackH(x));
+    for (let y = top + 2; y < BASE; y++) px(coasterX + x, y, (y - top) % 6 === 0 ? '#5b7fd1' : '#2a4a8f');
+    if (x % 8 === 2) for (let y = top + 4; y < BASE - 2; y += 6){ px(coasterX + x + 1, y + 1, '#2a4a8f'); px(coasterX + x + 2, y + 2, '#2a4a8f'); }
+  }
+  for (let x = 0; x < COASTER_W; x += .25){                                // red rail, 2px thick
+    const y = BASE - Math.round(trackH(x));
+    px(coasterX + Math.floor(x), y, '#ff5a4e'); px(coasterX + Math.floor(x), y + 1, '#c8202f');
+  }
+  for (let i = 0; i < 4; i++){                                             // train climbing the lift hill
+    const tx = 30 + i * 3, ty = BASE - Math.round(trackH(tx)) - 2;
+    g.fillStyle = '#f4f6ff'; g.fillRect(coasterX + tx, ty, 2, 2); px(coasterX + tx + 1, ty - 1, PAL.gold);
+  }
+  px(coasterX + 47, BASE - 108, PAL.red);                                  // beacon on the crest
+
+  // --- downtown towers: dark glass with lit floors ---
+  const glass = ['#1f3354', '#26406a', '#2d3a5e', '#22304f', '#33415f'];
+  let x = -4;
+  while (x < w){
+    let bw = 7 + Math.floor(r() * 16), bh = 10 + Math.floor(r() * 44);
+    if (lowZone(x) || lowZone(x + bw)) bh = 6 + Math.floor(r() * 8);
+    const col = glass[Math.floor(r() * glass.length)];
+    g.fillStyle = col; g.fillRect(x, BASE - bh, bw, bh);
+    g.fillStyle = '#4a5a82'; g.fillRect(x, BASE - bh, bw, 1);
+    if (r() < .25){ g.fillStyle = '#3c4c74'; g.fillRect(x + 1, BASE - bh - 3, bw - 2, 3); }      // stepped crown
+    for (let wy = BASE - bh + 3; wy < BASE - 2; wy += 3) for (let wx = x + 1; wx < x + bw - 1; wx += 2){
+      const roll = r(); if (roll < .22) px(wx, wy, '#ffd56a'); else if (roll < .3) px(wx, wy, '#8fd8ff');
+    }
+    if (bh > 40 && r() < .5) px(x + (bw >> 1), BASE - bh - 1, PAL.red);   // aviation light
+    x += bw + (r() < .25 ? 1 + Math.floor(r() * 4) : 0);
+  }
+  // a few very tall office towers near the core
+  [[cnX - 70, 14, 64], [cnX - 24, 12, 58], [cnX + 18, 13, 70], [cnX + 40, 10, 52]].forEach(([tx, tw, th]) => {
+    g.fillStyle = '#3a4566'; g.fillRect(tx, BASE - th, tw, th);
+    g.fillStyle = '#56648e'; g.fillRect(tx, BASE - th, 2, th);
+    for (let wy = BASE - th + 3; wy < BASE - 2; wy += 3) for (let wx = tx + 3; wx < tx + tw - 1; wx += 2) if (r() < .3) px(wx, wy, '#ffd56a');
+  });
+
+  // stadium with a retractable dome
+  g.fillStyle = '#2f3858'; g.fillRect(rogersX, BASE - 8, 40, 8);
+  for (let dy = 0; dy < 12; dy++) for (let dx = -20; dx <= 20; dx++){
+    if ((dx * dx) / 400 + (dy * dy) / 144 > 1) continue;
+    px(rogersX + 20 + dx, BASE - 8 - dy, (dx % 7 === 0) ? '#6f7894' : '#a3abc4');
+  }
+  g.fillStyle = PAL.cyan; g.fillRect(rogersX + 2, BASE - 6, 36, 1);
+
+  // the tall observation tower: tapered shaft, main pod, upper pod, antenna
+  const top = BASE - 118;
+  for (let y = BASE - 1; y > BASE - 72; y--){
+    const half = y > BASE - 30 ? 3 : y > BASE - 55 ? 2 : 1;
+    g.fillStyle = '#a9b0c6'; g.fillRect(cnX - half, y, half * 2 + 1, 1);
+    px(cnX - half, y, '#7d85a0');
+  }
+  g.fillStyle = '#c3c9db'; g.fillRect(cnX - 6, BASE - 78, 13, 6);           // main pod
+  g.fillStyle = '#8a92ab'; g.fillRect(cnX - 5, BASE - 80, 11, 2); g.fillRect(cnX - 5, BASE - 72, 11, 1);
+  for (let i = -5; i <= 5; i += 2) px(cnX + i, BASE - 75, i % 4 === 1 ? '#b08cff' : PAL.cyan);   // lit ring
+  g.fillStyle = '#a9b0c6'; g.fillRect(cnX - 1, BASE - 92, 3, 12);
+  g.fillStyle = '#c3c9db'; g.fillRect(cnX - 2, BASE - 95, 5, 3);            // upper pod
+  g.fillStyle = '#9aa1b8'; g.fillRect(cnX, top, 1, BASE - 95 - top);        // antenna
+  px(cnX, top - 1, PAL.red); px(cnX, BASE - 104, PAL.red);
+
+  // Lake Ontario with reflections
+  g.fillStyle = '#0a1d3c'; g.fillRect(0, BASE, w, 20);
+  for (let i = 0; i < w * .5; i++){ g.fillStyle = r() < .5 ? '#15325c' : '#0e264b'; g.fillRect(Math.floor(r() * w), BASE + 2 + Math.floor(r() * 16), 2 + Math.floor(r() * 5), 1); }
+  for (let i = 0; i < w * .08; i++){ g.fillStyle = 'rgba(255,213,106,.45)'; const rx = Math.floor(r() * w); g.fillRect(rx, BASE + 1 + Math.floor(r() * 6), 1, 2 + Math.floor(r() * 4)); }
+  g.fillStyle = 'rgba(94,242,255,.35)'; for (let y = BASE + 2; y < BASE + 16; y += 3) g.fillRect(cnX, y, 1, 2);   // tower reflection
+  return c;
+}
+
+/* Mid layer: trees, grandstands with a pixel crowd, and track light towers */
+function genMid(w){
+  const [c, g] = makeCanvas(w, LH), r = rng(7), BASE = 164;
+  g.fillStyle = '#0a2218'; g.fillRect(0, 150, w, 20);
+  // light cones (drawn first so everything sits in front of them)
+  const towers = []; for (let x = 30; x < w; x += 150) towers.push(x);
+  towers.forEach(x => { g.fillStyle = 'rgba(190,230,255,.05)';
+    g.beginPath(); g.moveTo(x - 2, 104); g.lineTo(x + 4, 104); g.lineTo(x + 36, BASE); g.lineTo(x - 34, BASE); g.fill(); });
+  // trees
+  for (let x = 0; x < w; x += 5 + Math.floor(r() * 9)){
+    const h = 12 + Math.floor(r() * 18), pine = r() < .55;
+    if (pine){
+      for (let i = 0; i < h; i++){ const half = Math.max(1, Math.floor((i / h) * 6)); g.fillStyle = i % 4 === 0 ? '#15503a' : '#0f3a2a'; g.fillRect(x - half, BASE - h + i, half * 2 + 1, 1); }
+    } else {
+      const rad = 4 + Math.floor(h / 6);
+      g.fillStyle = '#3a2a22'; g.fillRect(x, BASE - h / 2, 2, h / 2);
+      for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++)
+        if (Math.hypot(dx, dy) <= rad) { g.fillStyle = (dx + dy < -rad / 2) ? '#1d6646' : '#124632'; g.fillRect(x + dx, BASE - h + dy, 1, 1); }
+    }
+  }
+  // grandstands
+  const crowd = [PAL.gold, PAL.red, '#6f9bff', '#e8ecff', PAL.green, '#ff9f43'];
+  for (let x = 80; x < w; x += 230){
+    const gw = 84, gh = 28, top = BASE - gh;
+    g.fillStyle = '#1a2142'; g.fillRect(x, top, gw, gh);
+    for (let row = 0; row < 5; row++){
+      const y = top + 5 + row * 4;
+      g.fillStyle = '#262f5a'; g.fillRect(x + 2, y + 2, gw - 4, 1);
+      for (let px = x + 3; px < x + gw - 3; px += 2) if (r() < .8){ g.fillStyle = crowd[Math.floor(r() * crowd.length)]; g.fillRect(px, y, 1, 2); }
+    }
+    g.fillStyle = '#2c3560'; g.fillRect(x - 3, top - 5, gw + 6, 3);
+    g.fillStyle = PAL.gold; g.fillRect(x - 3, top - 2, gw + 6, 1);       // Queen's gold trim
+    g.fillStyle = PAL.qblue; g.fillRect(x - 3, top - 6, gw + 6, 1);
+    g.fillStyle = '#5b6485'; for (let p = 0; p <= gw; p += 21) g.fillRect(x + p - 1, top - 2, 1, 4);
+  }
+  // tower poles + lamp heads
+  towers.forEach(x => { g.fillStyle = '#5b6485'; g.fillRect(x, 106, 1, BASE - 106);
+    g.fillStyle = '#e9f6ff'; g.fillRect(x - 3, 102, 8, 3); g.fillStyle = 'rgba(233,246,255,.35)'; g.fillRect(x - 4, 101, 10, 5); });
+  return c;
+}
+
+/* Near layer: the whole race track (curbs, asphalt, lines, cones, barriers) */
+function genNear(){
+  const w = TRACK_LEN, [c, g] = makeCanvas(w, LH), r = rng(3);
+  g.fillStyle = '#0e3022'; g.fillRect(0, 158, w, 8);                      // verge
+  for (let x = 0; x < w; x += 3) if (r() < .4){ g.fillStyle = '#17482f'; g.fillRect(x, 158 + Math.floor(r() * 6), 1, 2); }
+  for (let x = 0; x < w; x += 8){ g.fillStyle = (x / 8) % 2 ? '#f4f6ff' : PAL.red; g.fillRect(x, 166, 8, 4); }   // upper curb
+  g.fillStyle = '#1f2236'; g.fillRect(0, 170, w, 38);                                                               // asphalt
+  for (let i = 0; i < w * 1.2; i++){ g.fillStyle = r() < .5 ? '#272b42' : '#1a1d2e'; g.fillRect(Math.floor(r() * w), 170 + Math.floor(r() * 38), 1, 1); }
+  for (let x = 0; x < w; x += 18){ g.fillStyle = '#7d86a3'; g.fillRect(x, 186, 9, 1); }                            // lane dashes
+  g.fillStyle = 'rgba(94,242,255,.12)'; g.fillRect(0, 170, w, 1);                                                   // light sheen
+  for (let x = 0; x < w; x += 8){ g.fillStyle = (x / 8) % 2 ? PAL.qblue : PAL.gold; g.fillRect(x, 208, 8, 4); }    // lower curb (Queen's colours)
+  g.fillStyle = '#0b281b'; g.fillRect(0, 212, w, LH - 212);
+  // checkered start and finish lines
+  const checker = (x0, cols) => { for (let cx = 0; cx < cols; cx++) for (let y = 170; y < 208; y += 3)
+    { g.fillStyle = ((cx + (y - 170) / 3) % 2) ? '#f4f6ff' : '#0b0f1e'; g.fillRect(x0 + cx * 3, y, 3, 3); } };
+  checker(START_X + 24, 2); checker(FINISH_X - 3, 3);
+  // cones beside each billboard
+  const cone = x => { for (let i = 0; i < 6; i++){ const half = Math.floor(i / 2); g.fillStyle = i === 2 ? '#fff' : '#ff7a1a'; g.fillRect(x - half, 159 + i, half * 2 + 1, 1); }
+    g.fillStyle = '#ff7a1a'; g.fillRect(x - 3, 165, 7, 1); };
+  for (let k = 0; k < 7; k++){ const sx = START_X + SIGN_GAP * k; cone(sx - 80); cone(sx + 80); }
+  // tyre barriers at both ends
+  const tyres = x0 => { for (let y = 172; y < 208; y += 6) for (let i = 0; i < 2; i++){ g.fillStyle = '#111425'; g.fillRect(x0 + i * 7, y, 6, 5);
+    g.fillStyle = (y / 6) % 2 ? PAL.red : '#f4f6ff'; g.fillRect(x0 + i * 7 + 1, y + 2, 4, 1); } };
+  tyres(KART_MIN - 34); tyres(TRACK_LEN - 30);
+  return c;
+}
+
+/* =====================================================================
+   8. GAME STATE
+   ===================================================================== */
+const game = $('#game'), canvas = $('#world'), ctx = canvas.getContext('2d');
+const kartEl = $('#kart');
+const kart = { x: START_X, v: 0, facing: 1, frameT: 0, tilt: 0, boost: false };
+const keys = { left: false, right: false, boost: false };
+const touch = { left: false, right: false, boost: false };
+let S = 4, viewW = 320, cam = 0, camTarget = 0, look = 0, snapCam = true;
+let sky, far, mid, near;
+let state = 'drive';           // drive → docking → charging → done
+let armed = true, chargeT = 0, hasMoved = false, lastSoc = -1;
+const particles = []; let sparkAcc = 0;
+
+kartEl.style.backgroundImage = `url(${buildKartSprite()})`;
+near = genNear();
+
+function resize(){
+  S = game.clientHeight / LH;
+  viewW = Math.ceil(game.clientWidth / S);
+  canvas.width = viewW; canvas.height = LH;
+  canvas.style.width = (viewW * S) + 'px';
+  snapCam = true;
+  ctx.imageSmoothingEnabled = false;
+  sky = genSky(viewW);
+  far = genFar((TRACK_LEN - viewW) * PARALLAX.far + viewW + 4);
+  mid = genMid((TRACK_LEN - viewW) * PARALLAX.mid + viewW + 4);
+  game.style.setProperty('--S', S);
+  const hudBottom = $('#hud').getBoundingClientRect().bottom - game.getBoundingClientRect().top;
+  game.style.setProperty('--panelMax', Math.max(120, (GROUND_Y - 12) * S - hudBottom - 12) + 'px');
+  kartEl.style.width = (KART_W * S) + 'px';
+  kartEl.style.height = (KART_H * S) + 'px';
+  kartEl.style.backgroundSize = `${KART_W * KART_FRAMES * S}px ${KART_H * S}px`;
+}
+let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(resize, 80); });
+reduceMQ.addEventListener?.('change', e => { RM = e.matches; resize(); });
+
+/* =====================================================================
+   9. SOUND  (Web Audio only — no files)
+   ===================================================================== */
+const Sound = (() => {
+  let ac = null, master, engGain, amGain, lfo, lfoDepth, filt, shaper, oscs = [];
+  let muted = IS_TOUCH;                      // muted by default on mobile
+  const GEARS = 4, IDLE_RPM = 850, REDLINE = 7200;
+
+  // soft-clip curve gives the exhaust its grit
+  function clipCurve(k){ const n = 1024, cu = new Float32Array(n);
+    for (let i = 0; i < n; i++){ const x = i / (n - 1) * 2 - 1; cu[i] = Math.tanh(k * x); } return cu; }
+
+  function init(){
+    if (ac){ if (ac.state === 'suspended') ac.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination);
+
+    // engine: firing-frequency sawtooth + sub square + detuned 2nd harmonic
+    // → amplitude "chug" (LFO at half firing rate) → soft clip → low-pass → volume
+    engGain = ac.createGain(); engGain.gain.value = 0;
+    filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 300; filt.Q.value = 3;
+    shaper = ac.createWaveShaper(); shaper.curve = clipCurve(3); shaper.oversample = '2x';
+    amGain = ac.createGain(); amGain.gain.value = .7;
+    lfo = ac.createOscillator(); lfo.type = 'square';
+    lfoDepth = ac.createGain(); lfoDepth.gain.value = .3;
+    lfo.connect(lfoDepth); lfoDepth.connect(amGain.gain);
+    [['sawtooth', 1, .5], ['square', .5, .35], ['sawtooth', 2.01, .18]].forEach(([type, mult, vol]) => {
+      const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; gn.gain.value = vol;
+      o.connect(gn); gn.connect(amGain); o.start(); oscs.push([o, mult]);
+    });
+    amGain.connect(shaper); shaper.connect(filt); filt.connect(engGain); engGain.connect(master);
+    lfo.start();
+    setRpm(IDLE_RPM, 0, 0);
+  }
+
+  function setRpm(rpm, throttle, tc){
+    const t = ac.currentTime, fire = rpm / 30;                     // 4-cylinder firing frequency
+    oscs.forEach(([o, m]) => o.frequency.setTargetAtTime(fire * m, t, tc));
+    lfo.frequency.setTargetAtTime(fire / 2, t, tc);
+    filt.frequency.setTargetAtTime(180 + rpm * (.12 + throttle * .18), t, .05);
+    engGain.gain.setTargetAtTime(.05 + (rpm / REDLINE) * .1 + throttle * .06, t, .06);
+  }
+
+  // s = speed 0..1, throttle = accelerator pressed. RPM climbs within each gear,
+  // then drops on the up-shift, so holding → sounds like a car revving through the gears.
+  function engine(s, throttle, boost){
+    if (!ac) return;
+    let rpm;
+    if (s < .02) rpm = throttle ? 2400 : IDLE_RPM;                 // blip the throttle from a stop
+    else {
+      const gear = Math.min(GEARS - 1, Math.floor(s * GEARS));
+      const inGear = s * GEARS - gear;
+      rpm = (gear === 0 ? 1800 : 3200) + inGear * (REDLINE - 3200);
+      if (!throttle) rpm *= .75;                                   // coasting: revs fall off
+    }
+    if (boost) rpm = Math.min(REDLINE + 400, rpm * 1.08);
+    setRpm(rpm, throttle ? 1 : 0, throttle ? .05 : .12);
+  }
+
+  function tone(f, start, dur, type = 'square', vol = .12){
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(vol, start + .012); g.gain.exponentialRampToValueAtTime(.0001, start + dur);
+    o.connect(g); g.connect(master); o.start(start); o.stop(start + dur + .05);
+  }
+  return {
+    init, engine,
+    get muted(){ return muted; },
+    setMuted(m){ muted = m; if (ac) master.gain.setTargetAtTime(m ? 0 : .5, ac.currentTime, .02); },
+    chime(){ if (!ac) return; const t = ac.currentTime; tone(1318.5, t, .3, 'sine', .18); tone(1975.5, t + .08, .45, 'sine', .14); },
+    chargeUp(){ if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(1400, t + 1.5);
+      g.gain.setValueAtTime(.05, t); g.gain.linearRampToValueAtTime(0, t + 1.6); o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.7); },
+    jingle(){ if (!ac) return; const t = ac.currentTime;
+      [523.3, 659.3, 784, 1046.5, 784, 1046.5].forEach((f, i) => tone(f, t + i * .1, .16, 'square', .09));
+      [784, 1046.5, 1318.5].forEach(f => tone(f, t + .62, .7, 'triangle', .1)); }
+  };
+})();
+
+const muteBtn = $('#mute');
+function syncMute(){ muteBtn.textContent = Sound.muted ? 'SND OFF' : 'SND ON'; muteBtn.setAttribute('aria-pressed', String(Sound.muted)); }
+muteBtn.addEventListener('click', () => { Sound.init(); Sound.setMuted(!Sound.muted); syncMute(); });
+syncMute();
+// browsers only allow audio after a user gesture
+['keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => Sound.init(), { once: false, passive: true }));
+
+/* =====================================================================
+   10. INPUT
+   ===================================================================== */
+function gameInView(){ const r = game.getBoundingClientRect(); return r.bottom > innerHeight * .5; }
+function setKey(e, down){
+  const k = e.key;
+  if (state !== 'drive' && down) return;
+  let used = true;
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = down;
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = down;
+  else if (k === 'Shift' || k === ' ') keys.boost = down;
+  else used = false;
+  const t = e.target, isControl = t && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT');
+  if (used && gameInView() && !(k === ' ' && isControl)) e.preventDefault();
+}
+addEventListener('keydown', e => setKey(e, true));
+addEventListener('keyup', e => setKey(e, false));
+addEventListener('blur', () => { keys.left = keys.right = keys.boost = false; });
+
+// Press-and-hold arrow buttons. While holding, slide your thumb UP to boost;
+// slide back down to cancel boost. Releasing the button stops both.
+const SWIPE_ON = 28, SWIPE_OFF = 12;          // CSS px of upward travel
+[['#tLeft', 'left'], ['#tRight', 'right']].forEach(([sel, dir]) => {
+  const b = $(sel); let y0 = 0;
+  const on = e => { e.preventDefault(); touch[dir] = true; y0 = e.clientY; b.classList.add('down');
+    try { b.setPointerCapture(e.pointerId); } catch(_){} };
+  const move = e => {
+    if (!touch[dir]) return;
+    const up = y0 - e.clientY;
+    if (!touch.boost && up > SWIPE_ON){ touch.boost = true; b.classList.add('boost'); }
+    else if (touch.boost && up < SWIPE_OFF){ touch.boost = false; b.classList.remove('boost'); }
+  };
+  const off = () => { touch[dir] = false; touch.boost = false; b.classList.remove('down', 'boost'); };
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointermove', move);
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, off));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+if (IS_TOUCH) document.documentElement.classList.add('touch-on');
+addEventListener('touchstart', () => document.documentElement.classList.add('touch-on'), { once: true, passive: true });
+
+// Tabbing into a billboard teleports the kart there (keeps keyboard users oriented)
+game.addEventListener('focusin', e => {
+  const s = e.target.closest && e.target.closest('.sign');
+  if (s && state === 'drive'){ kart.x = clamp(+s.dataset.x, KART_MIN, FINISH_X - 20); kart.v = 0; snapCam = true; }
+  game.scrollLeft = 0;
+});
+
+const hint = $('#hint');
+hint.innerHTML = IS_TOUCH ? 'HOLD ◀ ▶ TO DRIVE · SWIPE UP WHILE HOLDING TO BOOST' : 'HOLD → OR D TO DRIVE · SHIFT TO BOOST';
+
+/* =====================================================================
+   11. FINISH SEQUENCE
+   ===================================================================== */
+const chargeEl = $('#charge'), contactEl = $('#contact');
+function startCharge(){
+  state = 'charging'; chargeT = 0; chargeEl.hidden = false; $('#chargeText').textContent = 'CHARGING…';
+  Sound.chargeUp();
+}
+function finishCharge(){
+  state = 'done'; Sound.jingle();
+  $('#chargeText').textContent = 'CHARGE COMPLETE · 100%';
+  setTimeout(() => { chargeEl.hidden = true; contactEl.hidden = false; $('#again').focus(); }, RM ? 200 : 700);
+}
+function closeContact(reset){
+  contactEl.hidden = true;
+  if (reset){
+    kart.x = START_X; kart.v = 0; kart.facing = 1; look = 0; armed = true; snapCam = true;
+    signs.forEach((s, i) => { if (i > 0){ s.lit = false; s.el.classList.remove('lit'); } });
+  }
+  state = 'drive';
+}
+contactEl.addEventListener('click', e => {
+  if (e.target.id === 'again') closeContact(true);
+  else if (e.target.id === 'stay' || e.target === contactEl) closeContact(false);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !contactEl.hidden) closeContact(false); });
+
+/* =====================================================================
+   12. UPDATE
+   ===================================================================== */
+function update(dt){
+  const left = keys.left || touch.left, right = keys.right || touch.right;
+  let dir = state === 'drive' ? (right ? 1 : 0) - (left ? 1 : 0) : 0;
+  kart.boost = state === 'drive' && dir !== 0 && (keys.boost || touch.boost);
+  let accelerating = false;
+  const cap = kart.boost ? PHYS.boostV : PHYS.maxV;
+
+  if (state === 'docking'){
+    kart.v = Math.max(18, (DOCK_X - kart.x) * 3); kart.facing = 1;
+    if (kart.x >= DOCK_X - .5){ kart.x = DOCK_X; kart.v = 0; startCharge(); }
+  } else if (dir){
+    const same = kart.v === 0 || Math.sign(kart.v) === dir;
+    if (!same) kart.v += dir * PHYS.brake * dt;                       // pressing against motion = brake
+    else if (Math.abs(kart.v) < cap){                                  // accelerate up to the speed cap
+      kart.v = dir * Math.min(cap, Math.abs(kart.v) + (kart.boost ? PHYS.boostAccel : PHYS.accel) * dt);
+      accelerating = true;
+    }
+    kart.facing = dir;
+  } else {
+    kart.v *= Math.exp(-PHYS.friction * dt);
+    if (Math.abs(kart.v) < 4) kart.v = 0;
+  }
+  if (Math.abs(kart.v) > cap) kart.v = Math.sign(kart.v) * Math.max(cap, Math.abs(kart.v) - PHYS.brake * .5 * dt);
+
+  kart.x += kart.v * dt;
+  if (kart.x < KART_MIN){ kart.x = KART_MIN; kart.v = 0; }
+  if (kart.x > DOCK_X){ kart.x = DOCK_X; kart.v = 0; }
+  if (state === 'drive' && armed && kart.x >= FINISH_X){ state = 'docking'; armed = false; keys.left = keys.right = false; }
+  if (!armed && state === 'drive' && kart.x < FINISH_X - 60) armed = true;
+  if (!hasMoved && Math.abs(kart.x - START_X) > 40){ hasMoved = true; hint.classList.add('gone'); }
+
+  if (state === 'charging'){
+    chargeT += dt;
+    const dur = RM ? .6 : 1.8, p = clamp(chargeT / dur, 0, 1);
+    $('#bigFill').style.width = `calc(${p * 100}% - 8px * ${p})`;
+    if (p >= 1) finishCharge();
+  }
+
+  // animation: wheel frames advance with distance travelled; tilt nose-up when accelerating
+  kart.frameT += Math.abs(kart.v) * dt / 9;
+  const tiltTarget = RM ? 0 : accelerating && Math.abs(kart.v) < cap * .9 ? -3 : (!dir && Math.abs(kart.v) > 20 ? 1.5 : 0);
+  kart.tilt = lerp(kart.tilt, tiltTarget, Math.min(1, dt * 8));
+
+  // camera follows with a small look-ahead, and eases toward a billboard so it's centred on screen
+  const R = Math.max(70, viewW * .42);
+  look = lerp(look, kart.facing * viewW * .12, Math.min(1, dt * 2));
+  let centre = kart.x + look;
+  let near = null, nd = Infinity;
+  signs.forEach(s => { const d = Math.abs(kart.x - s.x); if (d < nd){ nd = d; near = s; } });
+  if (near && state === 'drive'){ const w = clamp(1.4 - 1.4 * nd / R, 0, 1); centre = lerp(centre, near.x, w); }
+  camTarget = clamp(centre - viewW / 2, 0, TRACK_LEN - viewW);
+  cam = snapCam ? camTarget : lerp(cam, camTarget, Math.min(1, dt * 6));
+  snapCam = false;
+
+  // billboards light up as you approach (and stay lit)
+  signs.forEach(s => { if (!s.lit && Math.abs(kart.x - s.x) < R){ s.lit = true; s.el.classList.add('lit'); Sound.chime(); } });
+
+  // sparks
+  updateParticles(dt);
+  Sound.engine(Math.abs(kart.v) / PHYS.boostV, dir !== 0 || state === 'docking', kart.boost);
+
+  // HUD
+  const soc = Math.round(clamp((kart.x - START_X) / (FINISH_X - START_X), 0, 1) * 100);
+  if (soc !== lastSoc){
+    lastSoc = soc;
+    const fill = $('#socFill'); fill.style.width = `calc(${soc}% - 2px * ${soc / 100})`;
+    const col = soc < 20 ? PAL.red : soc < 50 ? PAL.gold : PAL.green;
+    fill.style.background = col; fill.style.boxShadow = `0 0 8px ${col}`;
+    $('#socText').textContent = soc + '%'; $('#battery').setAttribute('aria-valuenow', soc);
+  }
+  $('#spd').textContent = String(Math.round(Math.abs(kart.v) / PHYS.maxV * KMH_AT_MAX)).padStart(3, '0');
+}
+
+/* =====================================================================
+   13. PARTICLES  (electric spark trail)
+   ===================================================================== */
+const SPARK_COLS = [PAL.cyan, '#9fe8ff', '#ffffff', PAL.blue];
+function updateParticles(dt){
+  const sp = Math.abs(kart.v);
+  if (!RM && sp > 25 && (state === 'drive' || state === 'docking')){
+    sparkAcc += dt * (sp / PHYS.maxV) * (kart.boost ? 110 : 35);
+    while (sparkAcc >= 1){
+      sparkAcc--;
+      particles.push({ x: kart.x - kart.facing * 15, y: WHEEL_Y - 6 - Math.random() * 6,
+        vx: -kart.facing * (25 + Math.random() * 50) + kart.v * .3, vy: -Math.random() * 35,
+        t: 0, life: .2 + Math.random() * (kart.boost ? .5 : .25),
+        c: SPARK_COLS[Math.floor(Math.random() * SPARK_COLS.length)], s: kart.boost && Math.random() < .4 ? 2 : 1 });
+    }
+  }
+  if (state === 'charging' && !RM && Math.random() < .6){
+    particles.push({ x: STATION_X + 2 + Math.random() * 14, y: 176 + Math.random() * 20, vx: (Math.random() - .5) * 70, vy: -20 - Math.random() * 50,
+      t: 0, life: .3 + Math.random() * .4, c: Math.random() < .5 ? PAL.green : '#eaffef', s: 1 });
+  }
+  for (let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i]; p.t += dt; if (p.t > p.life){ particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 90 * dt;
+  }
+}
+
+/* =====================================================================
+   14. RENDER
+   ===================================================================== */
+function render(t){
+  const camI = Math.round(cam);
+  const fx = RM ? 0 : PARALLAX.far, mx = RM ? 0 : PARALLAX.mid;
+  ctx.drawImage(sky, 0, 0);
+  ctx.drawImage(far, -Math.round(cam * fx), 0);
+  if (!RM){                                    // lake shimmer
+    for (let i = 0; i < 14; i++){ const sx = (i * 37 + Math.floor(t / 180) * 13) % viewW; ctx.fillStyle = 'rgba(160,200,255,.35)'; ctx.fillRect(sx, 138 + (i * 5) % 14, 3, 1); }
+  }
+  ctx.drawImage(mid, -Math.round(cam * mx), 0);
+  ctx.drawImage(near, camI, 0, viewW, LH, 0, 0, viewW, LH);     // visible slice of the long track canvas
+
+  drawFinish(camI, t);
+
+  // headlight beam
+  const kx = Math.round(kart.x) - camI, f = kart.facing;
+  ctx.fillStyle = 'rgba(170,235,255,.08)';
+  ctx.beginPath(); ctx.moveTo(kx + f * 15, WHEEL_Y - 9); ctx.lineTo(kx + f * 80, WHEEL_Y - 20); ctx.lineTo(kx + f * 80, WHEEL_Y + 4); ctx.fill();
+
+  // boost: electric arc + speed lines behind the kart
+  if (kart.boost && !RM && Math.abs(kart.v) > 40){
+    ctx.fillStyle = PAL.cyan;
+    let y = WHEEL_Y - 9;
+    for (let i = 0; i < 18; i++){ y += Math.random() < .5 ? -1 : 1; y = clamp(y, WHEEL_Y - 14, WHEEL_Y - 4); ctx.fillRect(kx - f * (16 + i), y, 1, 1); }
+    ctx.fillStyle = 'rgba(94,242,255,.45)';
+    [WHEEL_Y - 18, WHEEL_Y - 12, WHEEL_Y - 3].forEach(ly => ctx.fillRect(f > 0 ? kx - 34 - Math.random() * 10 : kx + 18, ly, 14 + Math.random() * 8, 1));
+  }
+  particles.forEach(p => { ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x) - camI, Math.round(p.y), p.s, p.s); });
+  ctx.globalAlpha = 1;
+
+  // kart sprite (DOM element: frame via background-position-x, flip via scaleX)
+  const moving = Math.abs(kart.v) > 3;
+  const frame = moving ? Math.floor(kart.frameT) % 3 : 3;
+  const bounce = RM ? 0 : moving ? (Math.floor(kart.frameT) % 2 ? -1 : 0) : (Math.floor(t / 700) % 2 ? -1 : 0) * .5;
+  const px = (Math.round(kart.x) - KART_W / 2 - camI) * S, py = (WHEEL_Y - KART_H + bounce) * S;
+  kartEl.style.backgroundPositionX = `${-frame * KART_W * S}px`;
+  kartEl.style.transform = `translate3d(${px}px, ${py}px, 0) scaleX(${f}) rotate(${kart.tilt.toFixed(2)}deg)`;
+
+  $('#signs').style.transform = `translate3d(${-camI * S}px, 0, 0)`;
+}
+
+/* Charging station + waving checkered flag (animated, so drawn every frame) */
+function drawFinish(camI, t){
+  const x = STATION_X - camI;
+  if (x < -120 || x > viewW + 60) return;
+  const pulse = RM ? .6 : .5 + .5 * Math.sin(t / 220);
+  // canopy
+  ctx.fillStyle = '#1b2348'; ctx.fillRect(x - 40, 128, 70, 4);
+  ctx.fillStyle = `rgba(57,255,106,${.5 + pulse * .5})`; ctx.fillRect(x - 40, 132, 70, 1);
+  ctx.fillStyle = '#5b6485'; ctx.fillRect(x + 26, 132, 2, 76);
+  ctx.fillStyle = 'rgba(57,255,106,.07)'; ctx.beginPath(); ctx.moveTo(x - 40, 133); ctx.lineTo(x + 30, 133); ctx.lineTo(x + 40, 208); ctx.lineTo(x - 50, 208); ctx.fill();
+  // charger body
+  ctx.fillStyle = PAL.outline; ctx.fillRect(x - 1, 167, 18, 42);
+  ctx.fillStyle = '#1e2a5a'; ctx.fillRect(x, 168, 16, 40);
+  ctx.fillStyle = PAL.qblue; ctx.fillRect(x, 168, 16, 3);
+  ctx.fillStyle = `rgba(57,255,106,${.55 + pulse * .45})`; ctx.fillRect(x + 3, 174, 10, 9);
+  ctx.fillStyle = '#04210f';                                         // bolt icon on the screen
+  [[8,175],[7,176],[6,177],[6,178],[7,178],[8,178],[9,178],[8,179],[7,180],[6,181]].forEach(([a,b]) => ctx.fillRect(x + a, b, 1, 1));
+  ctx.fillStyle = PAL.gold; ctx.fillRect(x + 6, 188, 4, 3);
+  // cable to the kart once docked
+  if (state === 'charging' || state === 'done' || Math.abs(kart.x - DOCK_X) < 1){
+    ctx.fillStyle = '#111'; const kx = Math.round(kart.x) - camI + 14;
+    for (let i = 0; i <= 10; i++){ const cx = Math.round(lerp(x + 2, kx, i / 10)); const cy = Math.round(190 + Math.sin(i / 10 * Math.PI) * 6); ctx.fillRect(cx, cy, 1, 2); }
+  } else { ctx.fillStyle = '#111'; ctx.fillRect(x + 2, 190, 2, 8); }
+  // checkered flag on a pole at the finish line
+  const fxp = FINISH_X - camI - 2;
+  ctx.fillStyle = '#c9cfe6'; ctx.fillRect(fxp, 118, 1, 48);
+  for (let col = 0; col < 6; col++){
+    const wave = RM ? 0 : Math.round(Math.sin(t / 160 + col * .8) * 1.2);
+    for (let row = 0; row < 4; row++){ ctx.fillStyle = (col + row) % 2 ? '#0b0f1e' : '#f4f6ff'; ctx.fillRect(fxp + 1 + col * 3, 119 + row * 3 + wave, 3, 3); }
+  }
+}
+
+/* =====================================================================
+   15. MAIN LOOP
+   ===================================================================== */
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); render(now);
+  requestAnimationFrame(loop);
+}
+function boot(){
+  resize();
+  signs[0].lit = true; signs[0].el.classList.add('lit');    // the start sign is lit from the beginning (no chime)
+  requestAnimationFrame(t => { last = t; loop(t); });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot, boot); else boot();
+document.addEventListener('visibilitychange', () => { last = performance.now(); });
 </script>
 </body>
 </html>
