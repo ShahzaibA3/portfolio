@@ -251,6 +251,7 @@ button{font:inherit;color:inherit}
 #resume .sub{color:#4a5070; font-size:14px; margin:0 0 4px}
 #resume a{color:#1f4fa8}
 #resume .back{display:inline-block; margin-top:28px}
+#resume .credit{margin:40px 0 0; padding-top:16px; border-top:1px solid #d8dcec; font-size:13px; color:#6a7090; text-align:center}
 #resume ul{padding-left:20px; margin:6px 0}
 
 /* =========================================================
@@ -348,6 +349,7 @@ const CONTENT = {
   name: "Shahzaib Ahmad",
   greeting: "HELLO, I'M SHAHZAIB",
   intro: "Mechatronics Engineering student at Queen's University, leading high-voltage electrical design for an electric go-kart.",
+  interests: "Interested in EVs, Aerospace, Robotics, and Control Systems Applications.",
   links: {
     email:    "shahzaib.ahmad@queensu.ca",
     linkedin: "https://www.linkedin.com/in/shahzaib--ahmad",
@@ -360,7 +362,8 @@ const CONTENT = {
     school: "Queen's University",
     location: "Kingston, Ontario",
     years: "2024 – 2028",
-    courses: ["Automatic Control", "Sensors & Actuators", "Microprocessors & Embedded Systems", "Linear Algebra"],
+    courses: ["Automatic Control", "Sensors & Actuators", "Microprocessors & Embedded Systems", "Data Structures and Algorithms",
+              "Thermodynamics & Heat Transfer", "Fluid Mechanics", "Solid Mechanics", "Signals & Systems"],
     awards: []          // e.g. ["Dean's List 2025"] - section hides itself when empty
   },
 
@@ -381,7 +384,7 @@ const CONTENT = {
     {
       role: "Engineering Intern",
       org: "Soil Engineers Ltd.",
-      dates: "May 2026 – Aug 2026",
+      dates: "May 2026 - Aug 2026",
       location: "Richmond Hill, ON",
       bullets: [
         "Built Excel tools and automated templates to organize, analyze and visualize project datasets.",
@@ -391,7 +394,7 @@ const CONTENT = {
     {
       role: "Mechatronics Engineer",
       org: "QMIND (Queen's Machine Intelligence & Neuroevolution Design)",
-      dates: "Sept 2025 – May 2026",
+      dates: "Sept 2025 - May 2026",
       location: "Kingston, ON",
       bullets: [
         "Co-designed TinyNav, an autonomous navigation robot running ML inference on severely constrained hardware, in a cross-functional team of 6."
@@ -409,18 +412,27 @@ const CONTENT = {
     ]
   },
 
-  // link: null → falls back to your GitHub profile above; linkText sets the button label
+  // link: URL for the project button (leave out for no button); linkText sets the button label
   projects: [
     {
-      name: "Watney – Mars Sample-Retrieval Rover",
-      dates: "Jan – Apr 2026",
-      desc: "Autonomous rover fusing LiDAR, wheel encoders and an IMU, with C++ ROS nodes on a Raspberry Pi validated in Gazebo and RViz before hardware testing.",
-      tags: ["ROS", "C++", "LiDAR", "Raspberry Pi", "Arduino"],
-      link: null
+      name: "Custom Battery Pack (Queen's Relectric)",
+      dates: "Ongoing",
+      desc: "Directing R&D for a custom battery system; designed and modelled a 20s12p lithium-ion battery pack (72 V nominal, 84 V max, 4.32 kWh) using MATLAB Simscape to verify cell current limits while following high-voltage safety SOPs (grounding, PPE) during servicing and testing. Now in integration phase.",
+      tags: ["Li-ion pack design", "MATLAB Simscape", "HV safety"],
+      link: "https://canva.link/blrwr678jzhsoh0",
+      linkText: "View project"
     },
     {
-      name: "TinyNav – Autonomous Navigation Robot",
-      dates: "QMIND · 2025 – 2026",
+      name: "Watney - Mars Sample-Retrieval Rover",
+      dates: "Jan - Apr 2026",
+      desc: "Autonomous rover fusing LiDAR, wheel encoders and an IMU, with C++ ROS nodes on a Raspberry Pi validated in Gazebo and RViz before hardware testing.",
+      tags: ["ROS", "C++", "LiDAR", "Raspberry Pi", "Arduino"],
+      link: "https://canva.link/jdd1cyngw0tofim",
+      linkText: "View project"
+    },
+    {
+      name: "TinyNav - Autonomous Navigation Robot",
+      dates: "QMIND · 2025 - 2026",
       desc: "ML-driven navigation robot optimized for inference under tight hardware limits; I soldered and wired the ESP32, camera and power circuitry.",
       tags: ["ESP32", "Embedded ML", "Soldering"],
       link: "https://arxiv.org/abs/2603.11071",
@@ -428,19 +440,18 @@ const CONTENT = {
     },
     {
       name: "Line-Following Payload Robot",
-      dates: "Feb – Apr 2025",
+      dates: "Feb - Apr 2025",
       desc: "ItsyBitsy M0 robot that follows a track and picks up and drops off payloads; closed-loop PID beat open-loop for consistent placement.",
-      tags: ["PID control", "Microcontrollers"],
-      link: null
+      tags: ["PID control", "Microcontrollers"]
     }
   ],
 
   // Each group becomes one gauge on the dashboard (needle = number of skills listed).
   skills: [
-    { group: "HV & Electrical",      items: ["HV safety SOPs", "Battery systems", "Power distribution", "CAN bus", "Soldering & wiring"] },
-    { group: "Controls & Modelling", items: ["MATLAB", "Simulink", "PID control", "Julia"] },
-    { group: "Software",             items: ["C/C++", "Python", "TensorFlow", "PyTorch", "Pandas", "Java", "ROS", "Linux", "GitHub"] },
-    { group: "CAD & Hardware",       items: ["SolidWorks", "Fusion", "Arduino", "ESP32", "Raspberry Pi"] }
+    { group: "HV & Electrical",      items: ["HV safety SOPs", "Battery systems", "Power distribution", "CAN protocol", "KiCad", "Soldering & wiring"] },
+    { group: "Controls & Modelling", items: ["MATLAB", "Simulink", "Simscape", "Python", "PID control", "Julia"] },
+    { group: "Software",             items: ["C/C++", "Python", "MATLAB", "TensorFlow", "PyTorch", "Pandas", "Java", "ROS", "Linux", "GitHub"] },
+    { group: "CAD & Hardware",       items: ["SolidWorks", "Fusion", "KiCad", "Arduino", "ESP32", "Raspberry Pi"] }
   ]
 };
 
@@ -497,6 +508,7 @@ function signHTML(){
     ${bulbs(14)}<p class="tag">01 · START LINE</p>
     <h2>${esc(C.greeting)}</h2>
     <p>${esc(C.intro)}</p>
+    <p>${esc(C.interests)}</p>
     <p class="meta">Use <span class="kbd">←</span><span class="kbd">→</span> or the on-screen buttons to drive.
       Hold <span class="kbd">SHIFT</span> to boost (on touch: hold an arrow and swipe up).</p>` });
 
@@ -537,7 +549,7 @@ function signHTML(){
       <h3>${esc(p.name)}</h3><p class="meta">${esc(p.dates)}</p>
       <p>${esc(p.desc)}</p>
       <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <a href="${esc(p.link || C.links.github)}" ${linkAttrs}>${esc(p.linkText || 'View on GitHub')} ↗</a></div>`).join('')}` });
+      ${p.link ? `<a href="${esc(p.link)}" ${linkAttrs}>${esc(p.linkText || 'View project')} ↗</a>` : ''}</div>`).join('')}` });
 
   out.push({ x: START_X + SIGN_GAP * 5, cls: 'skills', html: `
     ${bulbs(18)}<p class="tag">06 · SKILLS · INSTRUMENT CLUSTER</p>
@@ -594,7 +606,7 @@ function renderResume(){
   const C = CONTENT, L = { ...C.links, resumeHref: resumeURL() };
   $('#resumeBody').innerHTML = `
     <h1>${esc(C.name)}</h1>
-    <p class="sub">${esc(C.intro)}</p>
+    <p class="sub">${esc(C.intro)} ${esc(C.interests)}</p>
     <p class="sub"><a href="mailto:${esc(L.email)}">${esc(L.email)}</a> ·
       <a href="${esc(L.linkedin)}" ${linkAttrs}>LinkedIn</a> ·
       <a href="${esc(L.github)}" ${linkAttrs}>GitHub</a> ·
@@ -618,12 +630,13 @@ function renderResume(){
 
     <h2>Projects</h2>
     ${C.projects.map(p => `<h3>${esc(p.name)}</h3><p class="sub">${esc(p.dates)} · ${p.tags.map(esc).join(', ')}</p>
-      <p>${esc(p.desc)} <a href="${esc(p.link || L.github)}" ${linkAttrs}>${esc(p.linkText || 'GitHub')}</a></p>`).join('')}
+      <p>${esc(p.desc)}${p.link ? ` <a href="${esc(p.link)}" ${linkAttrs}>${esc(p.linkText || 'View project')}</a>` : ''}</p>`).join('')}
 
     <h2>Skills</h2>
     <ul>${C.skills.map(s => `<li><strong>${esc(s.group)}:</strong> ${s.items.map(esc).join(', ')}</li>`).join('')}</ul>
 
-    <a class="back" href="#game">↑ Back to the track</a>`;
+    <a class="back" href="#game">↑ Back to the track</a>
+    <p class="credit">Inspired by Miguel Camp's Super Mario Bros Site</p>`;
 
   $('#contactBody').innerHTML = `
     <div class="checker" aria-hidden="true" style="margin:-18px -18px 14px"></div>
